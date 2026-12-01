@@ -8,6 +8,8 @@ Below you will find...
 
 # Research:
 ![slide3](/slide3.png)
+
+![slide4](/slide4.png)
 ___
 ## RStudio Code for Visualization 1:
 
