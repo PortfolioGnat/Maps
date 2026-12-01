@@ -38,7 +38,8 @@ fig1
 > Displays the information that we defined in the previous lines of code.
 
 # **Visualization 2: Animated Map of Foreign Immigration**
-[Click here to view the interactive animated map](migration_animated_map.html)___
+[Click here to view the interactive animated map](migration_animated_map.html)
+___
 ## RStudio Code for Visualization 2:
 
 library(ggplot2)\
