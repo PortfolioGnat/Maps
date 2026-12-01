@@ -5,7 +5,7 @@ Below you will find different examples of visualizations that pull from a datase
 In economics, the [Gini Coefficient](https://en.wikipedia.org/wiki/Gini_coefficient), also known as the Gini Index or Gini Ratio, measures income, wealth, or consumption inequality within a particular nation or social group.
 
 # **Visualization 1: Initial Attempt**
-![Visualization 1](/gini1.png)
+![Visualization 1](/for_mig1.png)
 
 ## The image shows the Gini coefficient at a certain numerical year. It has also been color-coded based on whether or not it is the USA or "Other Countries".
 
