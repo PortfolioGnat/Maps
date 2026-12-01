@@ -5,6 +5,9 @@ Below you will find...
 
 # **Visualization 1: Static Map of Foreign Immigration**
 ![Visualization 1](/foreign_static_map.png)
+
+# Research:
+![slide3](/slide3.png)
 ___
 ## RStudio Code for Visualization 1:
 
