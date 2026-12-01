@@ -4,7 +4,7 @@ ___
 Below you will find...
 
 # **Visualization 1:**
-![Visualization 1](/for_mig1.png)
+![Visualization 1](/foreign_static_map.png)
 ___
 ## RStudio Code for Visualization 1:
 
