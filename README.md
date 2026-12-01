@@ -117,9 +117,9 @@ fig2 <- plot_ly(\
       prefix = "Year: "\
     )\
   )
-> This defines what type of visualization is being created; this also changes the colors of several elements of the visualization, and it changes the boldness and size of the font of the title and subtitle.
+> This defines what type of visualization is being created; this also changes the colors of several elements of the visualization based on numerical values, defines the text that appears when hovering above different parts of the map, sets the color scale, and changes the boldness and size of the font of the title and subtitle.
 
-map_plot
+fig2
 > Displays the information that we defined in the previous lines of code.
 
 # Directory:
