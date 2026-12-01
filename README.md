@@ -3,7 +3,7 @@ ___
 # Foreign and Domestic Migration Dataset
 Below you will find...
 
-# **Visualization 1:**
+# **Visualization 1: Static Map of Foreign Immigration**
 ![Visualization 1](/foreign_static_map.png)
 ___
 ## RStudio Code for Visualization 1:
@@ -37,8 +37,8 @@ fig1 <- plot_usmap(data = foreign_data, values = "estimate", color = "white") + 
 fig1
 > Displays the information that we defined in the previous lines of code.
 
-# **Visualization 2:**
-![Visualization 1](/foreign_static_map.png)
+# **Visualization 2: Animated Map of Foreign Immigration**
+[![Animated Migration Map Preview](foreign_static_map.png)](migration_animated_map.html)
 ___
 ## RStudio Code for Visualization 1:
 
