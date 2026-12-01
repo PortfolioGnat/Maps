@@ -24,6 +24,9 @@ foreign_data <- foreign_data %>% filter(from_state == 'Foreign Country')
 foreign_data <- foreign_data %>% filter(year == 2024)
 > This filters the dataset to only include the year 2024.
 
+foreign_data <- foreign_data %>% rename(state=to_state)
+> Renames column state ---> to_state.
+
 title_text <- paste("Migration to United States from Foreign Countries 2024")\
 subtitle_text <- paste("Based on US Census ACS Survey")
 > This creates title and subtitle text.
