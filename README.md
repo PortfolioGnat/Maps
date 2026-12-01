@@ -12,7 +12,7 @@ library(ggplot2)\
 library(plotly)\
 library(stringr)\
 library(dplyr)\
-library(usmap)\
+library(usmap)
 > This loads all of the necessary libraries so that we can work.
 
 foreign_data <- read.csv('~/shared/State_to_State_Migration_With_Foreign_Countries.csv')
