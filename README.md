@@ -38,7 +38,7 @@ fig1
 > Displays the information that we defined in the previous lines of code.
 
 # **Visualization 2:**
-![Visualization 2]([/for_mig1.png](https://ds.palladur.com/user/nnunez30/files/dat2002/image_files/migration_animated_map.html?_xsrf=MnwxOjB8MTA6MTc5NjEzNDE4N3w1Ol94c3JmfDEzMjpNV1EwTTJJeE9HSTBPR1ZrTkdGalpXRm1Oamd5TmpFM01ESXpOR00yWldVNlpqVTFPV1k0WkdVME9ERTVOVEUwWVdGaE5EUTNZVGc0Wm1Zd01qWXlPV05oWW1VNE9URmpNakUzTW1NM09HVTNOemN6TWpRM056ZGpZak0xT0RJeU5nPT18Y2U4ZjI0N2ZhOGZjM2Q5NjI3ZDQ0NTQyMzBkOGZhZDYyNDkwNzE3YWI4Nzc2Zjg1ZDdmOTYxYjRlOGQzMzBkOA))
+![Visualization 2](/migration_animated_map.html)
 ___
 ## RStudio Code for Visualization 1:
 
