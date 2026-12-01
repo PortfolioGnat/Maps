@@ -12,8 +12,11 @@ Below you will find visualizations based on international and national immigrati
 ![slide4](/slide4.png)
 
 ![slide5](/slide5.png)
-### Together, these ten countries accounted for approximately 55% of the U.S. immigrant population.
+Together, these ten countries accounted for approximately 55% of the U.S. immigrant population.
 Key finding: Immigration to the United States reflects significant populations from both Latin America and Asia.
+
+![slide6](/slide6.png)
+Key finding: Economic opportunities were the most frequently reported major reason for immigrating. However, the survey shows that immigration decisions are influenced by several factors, including family, education, and personal safety.
 ___
 ## RStudio Code for Visualization 1:
 
