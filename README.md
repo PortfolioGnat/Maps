@@ -27,7 +27,7 @@ ___
 ## References:
 
 ### Color References:
-- [Batalova, J. (2026). *Frequently requested statistics on immigrants and immigration in the United States*. Migration Policy Institute.](https://www.migrationpolicy.org/research/frequently-requested-statistics-immigrants-and-immigration-united-states)
+- [Batalova, J. (2026, March 12). *Frequently requested statistics on immigrants and immigration in the United States*. Migration Policy Institute.](https://www.migrationpolicy.org/journal/spotlight/frequently-requested-statistics-immigrants-and-immigration-united-states)
 ___
 ## RStudio Code for Visualization 1:
 
