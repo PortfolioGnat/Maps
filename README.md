@@ -65,59 +65,65 @@ title_text <- paste("Migration to United States from Foreign Countries 2010 - 20
 subtitle_text <- paste("Based on US Census ACS Survey")
 > This creates title and subtitle text.
 
-fig2 <- plot_ly(\
-  data = foreign_data,\
-  type = "choropleth",\
-  locationmode = "USA-states",\
-  locations = ~to_state_code,\
-  z = ~estimate,\
-  frame = ~year,\
-  text = ~paste(\
-    state,\
-    "<br>Number of People:",\
-    scales::comma(estimate)\
-  ),\
-  hoverinfo = "text",\
-  zmin = 0,\
-  zmax = 300000,\
-  colorbar = list(\
-    title = list(\
-      text = "Number of People",\
-      font = list(size = 11)\
-    ),\
-    tickfont = list(size = 10)\
-  )\
-) %>%\
-  layout(\
-    title = list(\
-      text = paste0(\
-        "<b>", title_text, "</b>",\
-        "<br><span style='font-size:14px;'>",\
-        subtitle_text,\
-        "</span>"\
-      ),\
-      font = list(size = 20),\
-      x = 0.5,\
-      xanchor = "center"\
-    ),\
-    geo = list(\
-      scope = "usa",\
-      projection = list(type = "albers usa"),\
-      showlakes = TRUE,\
-      lakecolor = toRGB("white")\
-    )\
-  ) %>%\
-  animation_opts(\
-    frame = 1000,\
-    transition = 0,\
-    redraw = TRUE\
-  ) %>%\
-  animation_slider(\
-    currentvalue = list(\
-      prefix = "Year: "\
-    )\
+fig2 <- plot_ly(
+  data = foreign_data,
+  type = "choropleth",
+  locationmode = "USA-states",
+  locations = ~to_state_code,
+  z = ~estimate,
+  frame = ~year,
+  text = ~paste(
+    state,
+    "<br>Number of People:",
+    scales::comma(estimate)
+  ),
+  hoverinfo = "text",
+  zmin = 0,
+  zmax = 300000,
+  colorbar = list(
+    title = list(
+      text = "Number of People",
+      font = list(size = 11)
+    ),
+    tickfont = list(size = 10)
   )
-> This defines what type of visualization is being created; this also changes the colors of several elements of the visualization based on numerical values, defines the text that appears when hovering above different parts of the map, sets the color scale, and changes the boldness and size of the font of the title and subtitle.
+) %>%
+  layout(
+    title = list(
+      text = paste0(
+        "<b>", title_text, "</b>",
+        "<br><span style='font-size:14px;'>",
+        subtitle_text,
+        "</span>"
+      ),
+      font = list(size = 20),
+      x = 0.5,
+      xanchor = "center",
+      y = 0.95,
+      yanchor = "top"
+    ),
+    margin = list(
+      t = 110,
+      b = 50
+    ),
+    geo = list(
+      scope = "usa",
+      projection = list(type = "albers usa"),
+      showlakes = TRUE,
+      lakecolor = toRGB("white")
+    )
+  ) %>%
+  animation_opts(
+    frame = 1000,
+    transition = 0,
+    redraw = TRUE
+  ) %>%
+  animation_slider(
+    currentvalue = list(
+      prefix = "Year: "
+    )
+  )
+> This defines what type of visualization is being created; this also changes the colors of several elements of the visualization based on numerical values, defines the text that appears when hovering above different parts of the map, sets the color scale, and changes the boldness, placement, and size of the font of the title and subtitle.
 
 fig2
 > Displays the information that we defined in the previous lines of code.
