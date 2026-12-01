@@ -61,11 +61,62 @@ foreign_data <- foreign_data %>% filter(year == 2024)
 foreign_data <- foreign_data %>% rename(state=to_state)
 > Renames column state ---> to_state.
 
-title_text <- paste("Migration to United States from Foreign Countries 2024")\
+title_text <- paste("Migration to United States from Foreign Countries 2010 - 2024")
 subtitle_text <- paste("Based on US Census ACS Survey")
 > This creates title and subtitle text.
 
-map_plot <- plot_usmap(data = foreign_data, values = "estimate", color = "white") + scale_fill_continuous(low = "darkblue", high = "yellow", name = "Number of People", label = scales::comma) + theme(legend.position = "right", panel.background = element_blank()) + labs(title = title_text, subtitle = subtitle_text) + theme(panel.background = element_rect(fill = 'lightgrey', color = NA), plot.title = element_text(size = 20, face = "bold"), plot.subtitle = element_text(size = 14), legend.title = element_text(size = 11), legend.text = element_text(size = 10))
+fig2 <- plot_ly(\
+  data = foreign_data,\
+  type = "choropleth",\
+  locationmode = "USA-states",\
+  locations = ~to_state_code,\
+  z = ~estimate,\
+  frame = ~year,\
+  text = ~paste(\
+    state,\
+    "<br>Number of People:",\
+    scales::comma(estimate)\
+  ),\
+  hoverinfo = "text",\
+  zmin = 0,\
+  zmax = 300000,\
+  colorbar = list(\
+    title = list(\
+      text = "Number of People",\
+      font = list(size = 11)\
+    ),\
+    tickfont = list(size = 10)\
+  )\
+) %>%\
+  layout(\
+    title = list(\
+      text = paste0(\
+        "<b>", title_text, "</b>",\
+        "<br><span style='font-size:14px;'>",\
+        subtitle_text,\
+        "</span>"\
+      ),\
+      font = list(size = 20),\
+      x = 0.5,\
+      xanchor = "center"\
+    ),\
+    geo = list(\
+      scope = "usa",\
+      projection = list(type = "albers usa"),\
+      showlakes = TRUE,\
+      lakecolor = toRGB("white")\
+    )\
+  ) %>%\
+  animation_opts(\
+    frame = 1000,\
+    transition = 0,\
+    redraw = TRUE\
+  ) %>%\
+  animation_slider(\
+    currentvalue = list(\
+      prefix = "Year: "\
+    )\
+  )
 > This defines what type of visualization is being created; this also changes the colors of several elements of the visualization, and it changes the boldness and size of the font of the title and subtitle.
 
 map_plot
