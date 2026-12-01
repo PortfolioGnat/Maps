@@ -10,6 +10,10 @@ Below you will find visualizations based on international and national immigrati
 ![slide3](/slide3.png)
 
 ![slide4](/slide4.png)
+
+![slide5](/slide5.png)
+### Together, these ten countries accounted for approximately 55% of the U.S. immigrant population.\
+**Key finding:** Immigration to the United States reflects significant populations from both Latin America and Asia.
 ___
 ## RStudio Code for Visualization 1:
 
