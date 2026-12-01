@@ -1,7 +1,7 @@
 # Maps
 ___
 # Foreign and Domestic Migration Dataset
-Below you will find...
+Below you will find visualizations based on international and national immigration into and within the United States on a state-to-state basis.
 
 # **Visualization 1: Static Map of Foreign Immigration**
 ![Visualization 1](/foreign_static_map.png)
