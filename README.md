@@ -5,18 +5,26 @@ Below you will find visualizations based on international and national immigrati
 
 # **Visualization 1: Static Map of Foreign Immigration**
 ![Visualization 1](/foreign_static_map.png)
-
+___
 # Research:
 ![slide3](/slide3.png)
 
 ![slide4](/slide4.png)
 
-![slide5](/slide5.png)
+![slide5](/slide5.png)\
 Together, these ten countries accounted for approximately 55% of the U.S. immigrant population.
-Key finding: Immigration to the United States reflects significant populations from both Latin America and Asia.
+Key finding:\
+Immigration to the United States reflects significant populations from both Latin America and Asia.
 
-![slide6](/slide6.png)
-Key finding: Economic opportunities were the most frequently reported major reason for immigrating. However, the survey shows that immigration decisions are influenced by several factors, including family, education, and personal safety.
+![slide6](/slide6.png)\
+Key finding:\
+Economic opportunities were the most frequently reported major reason for immigrating. However, the survey shows that immigration decisions are influenced by several factors, including family, education, and personal safety.
+
+![slide7](/slide7.png)\
+Overall interpretation:\
+International migration is influenced by a combination of personal, economic, educational, and family-related circumstances. Examining both the geographic distribution of migration and research on immigrant experiences provides a broader understanding of migration patterns in the United States.
+___
+References
 ___
 ## RStudio Code for Visualization 1:
 
