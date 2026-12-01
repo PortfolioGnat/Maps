@@ -8,11 +8,11 @@ Below you will find...
 ___
 ## RStudio Code for Visualization 1:
 
-library(ggplot2)
-library(plotly)
-library(stringr)
-library(dplyr)
-library(usmap)
+library(ggplot2)\
+library(plotly)\
+library(stringr)\
+library(dplyr)\
+library(usmap)\
 > This loads all of the necessary libraries so that we can work.
 
 foreign_data <- read.csv('~/shared/State_to_State_Migration_With_Foreign_Countries.csv')
@@ -27,7 +27,7 @@ foreign_data <- foreign_data %>% filter(year == 2024)
 foreign_data <- foreign_data %>% rename(state=to_state)
 > This renames a column in the dataset from state ---> to_state.
 
-title_text <- paste("Migration to United States from Foreign Countries 2024")
+title_text <- paste("Migration to United States from Foreign Countries 2024")\
 subtitle_text <- paste("Based on US Census ACS Survey")
 > This creates title and subtitle text.
 
