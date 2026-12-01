@@ -24,7 +24,10 @@ Economic opportunities were the most frequently reported major reason for immigr
 Overall interpretation:\
 International migration is influenced by a combination of personal, economic, educational, and family-related circumstances. Examining both the geographic distribution of migration and research on immigrant experiences provides a broader understanding of migration patterns in the United States.
 ___
-References
+## References:
+
+### Color References:
+- [Batalova, J. (2026). *Frequently requested statistics on immigrants and immigration in the United States*. Migration Policy Institute.](https://www.migrationpolicy.org/research/frequently-requested-statistics-immigrants-and-immigration-united-states)
 ___
 ## RStudio Code for Visualization 1:
 
