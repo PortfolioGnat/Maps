@@ -39,6 +39,7 @@ fig1
 
 # **Visualization 2:**
 ![Visualization 2](/migration_animated_map.html)
+migration_animated_map.html
 ___
 ## RStudio Code for Visualization 1:
 
