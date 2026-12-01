@@ -24,7 +24,27 @@ Most percentages of inequality range from twenty to sixty percent, with some out
 
 ### It looks readable initially, but it lacks the specificity needed to tell a clear, tangible story. There are also a few aesthetic elements that could definitely be improved upon.
 ___
-## RStudio Code for Initial Attempt:
+## RStudio Code for Visualization 1:
+# Idaho Migration Data
+library(ggplot2)
+library(plotly)
+library(stringr)
+library(dplyr)
+library(usmap)
+
+foreign_data <- read.csv('~/shared/State_to_State_Migration_With_Foreign_Countries.csv')
+
+foreign_data <- foreign_data %>% filter(from_state == 'Foreign Country')
+
+foreign_data <- foreign_data %>% filter(year == 2024)
+# You can change the numerical value of the year using this as a template
+
+foreign_data <- foreign_data %>% rename(state=to_state)
+
+title_text <- paste("Migration to United States from Foreign Countries 2024")
+subtitle_text <- paste("Based on US Census ACS Survey")
+
+map_plot <- plot_usmap(data = foreign_data, values = "estimate", color = "white") + scale_fill_continuous(low = "darkblue", high = "yellow", name = "Number of People", label = scales::comma) + theme(legend.position = "right", panel.background = element_blank()) + labs(title = title_text, subtitle = subtitle_text) + theme(panel.background = element_rect(fill = 'lightgrey', color = NA), plot.title = element_text(size = 20, face = "bold"), plot.subtitle = element_text(size = 14), legend.title = element_text(size = 11), legend.text = element_text(size = 10))
 
 gini <-read.csv('shared/gini.csv')
 > This loads the gini coefficient dataset into RStudio.
