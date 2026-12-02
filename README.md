@@ -5,7 +5,7 @@ Below you will find visualizations based on international and national immigrati
 
 # **Visualization 1: Static Map of Foreign Immigration**
 ![Visualization 1](/foreign_static_map.png)
-___
+
 # Research:
 ![slide3](/slide3.png)
 
@@ -23,12 +23,12 @@ Economic opportunities were the most frequently reported major reason for immigr
 ![slide7](/slide7.png)\
 Overall interpretation:\
 International migration is influenced by a combination of personal, economic, educational, and family-related circumstances. Examining both the geographic distribution of migration and research on immigrant experiences provides a broader understanding of migration patterns in the United States.
-___
+
 ## References:
 - [Batalova, J. (2026, March 12). *Frequently requested statistics on immigrants and immigration in the United States*. Migration Policy Institute.](https://www.migrationpolicy.org/journal/spotlight/frequently-requested-statistics-immigrants-and-immigration-united-states)
 - [Schumacher, S., Hamel, L., Artiga, S., Pillai, D., Kirzinger, A., Kearney, A., Presiado, M., Gonzalez-Barrera, A., & Brodie, M. (2023, September 17). *Understanding the U.S. immigrant experience: The 2023 KFF/LA Times survey of immigrants*. KFF.](https://www.kff.org/racial-equity-and-health-policy/kff-la-times-survey-of-immigrants/)
 - [U.S. Census Bureau. (2026, January 21). *2024 State-to-State Migration Flows Statistics Now Available*.](https://www.census.gov/newsroom/press-releases/2026/2024-state-to-state-migration.html)
-___
+
 ## RStudio Code for Visualization 1:
 
 library(ggplot2)\
@@ -66,7 +66,7 @@ ___
 # **Visualization 2: Animated Map of Foreign Immigration**
 ![Visualization 2](/foreign_animated_map.png)
 [Click here to view the interactive animated map](migration_animated_map.html)
-___
+
 # Research:
 ![slide3](/slide3.png)
 
@@ -84,12 +84,12 @@ Economic opportunities were the most frequently reported major reason for immigr
 ![slide7](/slide7.png)\
 Overall interpretation:\
 International migration is influenced by a combination of personal, economic, educational, and family-related circumstances. Examining both the geographic distribution of migration and research on immigrant experiences provides a broader understanding of migration patterns in the United States.
-___
+
 ## References:
 - [Batalova, J. (2026, March 12). *Frequently requested statistics on immigrants and immigration in the United States*. Migration Policy Institute.](https://www.migrationpolicy.org/journal/spotlight/frequently-requested-statistics-immigrants-and-immigration-united-states)
 - [Schumacher, S., Hamel, L., Artiga, S., Pillai, D., Kirzinger, A., Kearney, A., Presiado, M., Gonzalez-Barrera, A., & Brodie, M. (2023, September 17). *Understanding the U.S. immigrant experience: The 2023 KFF/LA Times survey of immigrants*. KFF.](https://www.kff.org/racial-equity-and-health-policy/kff-la-times-survey-of-immigrants/)
 - [U.S. Census Bureau. (2026, January 21). *2024 State-to-State Migration Flows Statistics Now Available*.](https://www.census.gov/newsroom/press-releases/2026/2024-state-to-state-migration.html)
-___
+
 ## RStudio Code for Visualization 2:
 
 library(ggplot2)\
@@ -186,7 +186,7 @@ ___
 # **Visualization 4: Animated Map of the Pandemic**
 ![Visualization 2](/pandemic_domestic_animated.png)
 [Click here to view the interactive animated map](pandemic_domestic_animated.html)
-___
+
 # Research:
 ![slide3](/slide3.png)
 
@@ -204,12 +204,12 @@ Economic opportunities were the most frequently reported major reason for immigr
 ![slide7](/slide7.png)\
 Overall interpretation:\
 International migration is influenced by a combination of personal, economic, educational, and family-related circumstances. Examining both the geographic distribution of migration and research on immigrant experiences provides a broader understanding of migration patterns in the United States.
-___
+
 ## References:
 - [Batalova, J. (2026, March 12). *Frequently requested statistics on immigrants and immigration in the United States*. Migration Policy Institute.](https://www.migrationpolicy.org/journal/spotlight/frequently-requested-statistics-immigrants-and-immigration-united-states)
 - [Schumacher, S., Hamel, L., Artiga, S., Pillai, D., Kirzinger, A., Kearney, A., Presiado, M., Gonzalez-Barrera, A., & Brodie, M. (2023, September 17). *Understanding the U.S. immigrant experience: The 2023 KFF/LA Times survey of immigrants*. KFF.](https://www.kff.org/racial-equity-and-health-policy/kff-la-times-survey-of-immigrants/)
 - [U.S. Census Bureau. (2026, January 21). *2024 State-to-State Migration Flows Statistics Now Available*.](https://www.census.gov/newsroom/press-releases/2026/2024-state-to-state-migration.html)
-___
+
 ## RStudio Code for Visualization 4:
 
 library(ggplot2)\
@@ -217,7 +217,7 @@ library(plotly)\
 library(stringr)\
 library(dplyr)\
 library(usmap)\
-library(scales)\
+library(scales)
 > This loads all of the necessary libraries so that we can work.
 
 pandemic <- read.csv("dat2002/data/State_to_State_Migration_2020_2023.csv")
