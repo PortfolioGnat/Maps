@@ -184,8 +184,8 @@ fig2
 
 ___
 # **Visualization 4: Animated Map of the Pandemic**
-![Visualization 4](/pandemic_animated_map.png)
-[Click here to view the interactive animated map](migration_animated_map.html)
+![Visualization 2](/pandemic_domestic_animated.png)
+[Click here to view the interactive animated map](pandemic_domestic_animated.html)
 ___
 # Research:
 ![slide3](/slide3.png)
