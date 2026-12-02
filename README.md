@@ -87,10 +87,49 @@ fig1 <- plot_usmap(data = foreign_data, values = "estimate", color = "white") + 
 fig1
 > Displays the information that we defined in the previous lines of code as a visualization.
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ___
 # **Visualization 2: Animated Map of Foreign Immigration**
 ![Visualization 2](/foreign_animated_map.png)
 [Click here to view the interactive animated map](migration_animated_map.html)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 # Research:
 ![slide3](/slide3.png)
@@ -206,6 +245,25 @@ fig2 <- plot_ly(
 
 fig2
 > Displays the information that we defined in the previous lines of code as a visualization.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 # Directory:
 
