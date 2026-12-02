@@ -262,7 +262,7 @@ fig2
 
 
 ___
-# **Visualization 3: Animated Map of Foreign Immigration**
+# **Visualization 3: Animated Map of Domestic Immigration During the Pandemic**
 ![Visualization 3](/pandemic_domestic_animated.png)
 [Click here to view the interactive animated map](pandemic_domestic_animated.html)
 
