@@ -6,6 +6,31 @@ Below you will find visualizations based on international and national immigrati
 # **Visualization 1: Static Map of Foreign Immigration**
 ![Visualization 1](/foreign_static_map.png)
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 # Research:
 ![slide3](/slide3.png)
 
