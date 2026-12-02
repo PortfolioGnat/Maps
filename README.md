@@ -66,6 +66,8 @@ fig1
 ___
 # Research:
 ![slide10](/slide10.png)
+
+![slide12](/slide12.png)
 ___
 ## References:
 - [Batalova, J. (2026, March 12). *Frequently requested statistics on immigrants and immigration in the United States*. Migration Policy Institute.](https://www.migrationpolicy.org/journal/spotlight/frequently-requested-statistics-immigrants-and-immigration-united-states)
