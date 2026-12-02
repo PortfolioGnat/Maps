@@ -68,7 +68,7 @@ ___
 ![slide10](/slide10.png)
 
 ![slide12](/slide12.png)\
-Constructive Criticism:
+Constructive Criticism:\
 I believe the animated visualization improves upon the static version by adding additional information in the visual for readers who do not know rates of international travel into the United States by showing them activity throughout the years, which can be useful, on top of the extra research done in the above information.
 
 It is also color-blind friendly, and I believe it is readable for all audiences.
