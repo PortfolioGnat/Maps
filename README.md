@@ -111,7 +111,7 @@ fig1
 ___
 # **Visualization 2: Animated Map of Foreign Immigration**
 ![Visualization 2](/foreign_animated_map.png)
-[Click here to view the interactive animated map](migration_animated_map.html)
+[Click here to view the interactive animated map](foreign_animated_map.html)
 
 
 
