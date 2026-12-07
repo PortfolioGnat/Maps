@@ -448,6 +448,8 @@ ___
 - The 2021-2023 map shouldn’t be described as a simple pandemic-era surge.
 - It captures a period of restrictions easing and migration recovering from the international lockdowns.
 
+![slide29](/slide29.png)
+
 # Directory:
 
 ### [Go Back Home](https://portfoliognat.github.io/Home/)
