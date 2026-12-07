@@ -1,7 +1,7 @@
 /*
  * starfield.js
- * Larger, softer stars with gentle pulsing twinkle.
- * Stars remain stationary with no connecting lines or drifting.
+ * Four-point stars with soft glowing centers.
+ * Stars fade out and reappear in randomized locations.
  */
 
 (() => {
@@ -45,53 +45,119 @@
         context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
     }
 
+    function randomPosition() {
+        return {
+            x: Math.random() * width,
+            y: Math.random() * height
+        };
+    }
+
     function createStars() {
         stars = [];
 
         for (let i = 0; i < starCount; i++) {
-            stars.push({
-                x: Math.random() * width,
-                y: Math.random() * height,
+            const position = randomPosition();
 
-                // Preserve the current star size.
+            stars.push({
+                x: position.x,
+                y: position.y,
+
                 radius: Math.random() * 1.8 + 1.0,
 
                 color: starColors[
                     Math.floor(Math.random() * starColors.length)
                 ],
 
-                // Slightly dimmer baseline brightness.
                 baseOpacity: Math.random() * 0.18 + 0.42,
 
-                // Keep noticeable but softer twinkling.
                 twinkleAmount: Math.random() * 0.30 + 0.25,
 
-                // Preserve current faster twinkling speed.
                 twinkleSpeed: Math.random() * 0.0018 + 0.0009,
 
-                phase: Math.random() * Math.PI * 2
+                phase: Math.random() * Math.PI * 2,
+
+                rotation: Math.random() * Math.PI,
+
+                wasHidden: false
             });
         }
     }
 
+    // Draw a delicate four-point star.
+    function drawStarShape(star, size, rotation, opacity) {
+        const innerRadius = size * 0.20;
+
+        context.save();
+
+        context.translate(star.x, star.y);
+        context.rotate(rotation);
+
+        context.beginPath();
+
+        for (let i = 0; i < 8; i++) {
+            const angle = (Math.PI / 4) * i - Math.PI / 2;
+
+            const radius = i % 2 === 0
+                ? size
+                : innerRadius;
+
+            const x = Math.cos(angle) * radius;
+            const y = Math.sin(angle) * radius;
+
+            if (i === 0) {
+                context.moveTo(x, y);
+            } else {
+                context.lineTo(x, y);
+            }
+        }
+
+        context.closePath();
+
+        context.fillStyle = `rgba(${star.color}, ${opacity})`;
+        context.fill();
+
+        context.restore();
+    }
+
     function drawStar(star, time, animate) {
-        let opacity = star.baseOpacity;
         let pulse = 0.5;
 
         if (animate) {
             pulse = (
                 Math.sin(time * star.twinkleSpeed + star.phase) + 1
             ) / 2;
-
-            opacity += pulse * star.twinkleAmount;
         }
 
-        opacity = Math.min(opacity, 0.90);
+        // Relocate the star when it reaches its fading-out point.
+        if (animate && pulse < 0.015 && !star.wasHidden) {
+            const position = randomPosition();
 
-        // Soft glow that gently expands as the star brightens.
+            star.x = position.x;
+            star.y = position.y;
+            star.rotation = Math.random() * Math.PI;
+
+            star.wasHidden = true;
+        }
+
+        if (pulse > 0.12) {
+            star.wasHidden = false;
+        }
+
+        // Fade smoothly between dim and bright.
+        const fade = Math.pow(pulse, 1.15);
+
+        const opacity = animate
+            ? Math.min(
+                (star.baseOpacity + fade * star.twinkleAmount) * fade,
+                0.90
+            )
+            : star.baseOpacity;
+
+        // Glow expands slightly during brighter moments.
         const glowSize = star.radius * (3.5 + pulse * 2);
 
         context.beginPath();
+
         context.arc(
             star.x,
             star.y,
@@ -103,18 +169,13 @@
         context.fillStyle = `rgba(${star.color}, ${opacity * 0.13})`;
         context.fill();
 
-        // Central star point.
-        context.beginPath();
-        context.arc(
-            star.x,
-            star.y,
-            star.radius,
-            0,
-            Math.PI * 2
+        // Four-point star with a bright central glow.
+        drawStarShape(
+            star,
+            star.radius * 2.2,
+            star.rotation,
+            opacity
         );
-
-        context.fillStyle = `rgba(${star.color}, ${opacity})`;
-        context.fill();
     }
 
     function drawStars(time = 0, animate = true) {
@@ -127,6 +188,7 @@
 
     function animate(time) {
         drawStars(time, true);
+
         animationFrame = window.requestAnimationFrame(animate);
     }
 
