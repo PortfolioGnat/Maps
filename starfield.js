@@ -1,6 +1,6 @@
 /*
  * starfield.js
- * Larger, brighter stars with visible pulsing twinkle.
+ * Larger, softer stars with gentle pulsing twinkle.
  * Stars remain stationary with no connecting lines or drifting.
  */
 
@@ -53,19 +53,20 @@
                 x: Math.random() * width,
                 y: Math.random() * height,
 
-                // Larger visible star points.
+                // Preserve the current star size.
                 radius: Math.random() * 1.8 + 1.0,
 
                 color: starColors[
                     Math.floor(Math.random() * starColors.length)
                 ],
 
-                baseOpacity: Math.random() * 0.20 + 0.55,
+                // Slightly dimmer baseline brightness.
+                baseOpacity: Math.random() * 0.18 + 0.42,
 
-                // Stronger brightness variation.
-                twinkleAmount: Math.random() * 0.40 + 0.35,
+                // Keep noticeable but softer twinkling.
+                twinkleAmount: Math.random() * 0.30 + 0.25,
 
-                // Faster, staggered twinkling.
+                // Preserve current faster twinkling speed.
                 twinkleSpeed: Math.random() * 0.0018 + 0.0009,
 
                 phase: Math.random() * Math.PI * 2
@@ -85,9 +86,9 @@
             opacity += pulse * star.twinkleAmount;
         }
 
-        opacity = Math.min(opacity, 1);
+        opacity = Math.min(opacity, 0.90);
 
-        // Glow grows slightly as the star brightens.
+        // Soft glow that gently expands as the star brightens.
         const glowSize = star.radius * (3.5 + pulse * 2);
 
         context.beginPath();
@@ -99,10 +100,10 @@
             Math.PI * 2
         );
 
-        context.fillStyle = `rgba(${star.color}, ${opacity * 0.20})`;
+        context.fillStyle = `rgba(${star.color}, ${opacity * 0.13})`;
         context.fill();
 
-        // Bright central star.
+        // Central star point.
         context.beginPath();
         context.arc(
             star.x,
