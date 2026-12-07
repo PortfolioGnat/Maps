@@ -453,6 +453,158 @@ ___
 ![slide30](/slide30.png)
 - In 2022: California had 10.4 million foreign-born residents; Texas had 5.2 million foreign-born residents; and Florida had 4.8 million foreign-born residents.
 
+## References:
+- [U.S. Census Bureau. (n.d.). State-to-state migration flows.](https://www.census.gov/data/tables/time-series/demo/geographic-mobility/state-to-state-migration.html?utm_source=chatgpt.com)
+- [U.S. Census Bureau. (2021, December 21). New population estimates show COVID-19 pandemic significantly disrupted migration across borders.](https://www.census.gov/library/stories/2021/12/net-international-migration-at-lowest-levels-in-decades.html?utm_source=chatgpt.com)
+- [U.S. Census Bureau. (2022, December 15). Net migration between the United States and abroad in 2022 reaches highest level since 2017.](https://www.census.gov/library/stories/2022/12/net-international-migration-returns-to-pre-pandemic-levels.html?utm_source=chatgpt.com)
+- [U.S. Census Bureau. (2024, December 19). Census Bureau improves methodology to better estimate increase in net international migration.](https://www.census.gov/newsroom/blogs/random-samplings/2024/12/international-migration-population-estimates.html?utm_source=chatgpt.com)
+- [U.S. Census Bureau. (2024, April 9). How immigrants have dispersed throughout the country.](https://www.census.gov/library/stories/2024/04/where-do-immigrants-live.html?utm_source=chatgpt.com)
+- [U.S. Census Bureau. (2024). The foreign-born population in the United States: 2022 (American Community Survey Reports, ACSBR-019).](https://www2.census.gov/library/publications/2024/demo/acsbr-019.pdf?utm_source=chatgpt.com)
+- [Migration Policy Institute. (2025). Frequently requested statistics on immigrants and immigration in the United States.](https://www.migrationpolicy.org/journal/spotlight/frequently-requested-statistics-immigrants-and-immigration-united-states-2025?utm_source=chatgpt.com)
+- [Monras, J. (2023, July 3). Why immigration is an urban phenomenon. Federal Reserve Bank of San Francisco.](https://www.frbsf.org/research-and-insights/publications/economic-letter/2023/07/why-immigration-is-an-urban-phenomenon/?utm_source=chatgpt.com)
+- [National Academies of Sciences, Engineering, and Medicine. (2017). The economic and fiscal consequences of immigration. The National Academies Press.](https://www.nationalacademies.org/read/23550/chapter/5?utm_source=chatgpt.com)
+
+## RStudio Code for Visualization 3:
+
+library(ggplot2)\
+library(plotly)\
+library(stringr)\
+library(dplyr)\
+library(usmap)\
+library(scales)
+> This loads all of the necessary libraries so that we can work.
+
+pandemic <- read.csv("dat2002/data/Foreign_Migration_Into_US_2020_2023.csv")
+> This creates a new dataset from a JupyterLab file.
+
+pandemic <- pandemic %>%
+  filter(
+    year %in% 2021:2023,
+    !is.na(estimated_migrants),
+    destination_code %in% state.abb
+  )
+> This code filters the foreign migration dataset to keep only valid migration estimates from 2021 through 2023 for the 50 U.S. states.
+
+state_centers <- data.frame(
+  abbr = state.abb,
+  lon = state.center$x,
+  lat = state.center$y
+)
+> This code creates a reference table containing the abbreviations and approximate geographic coordinates for all 50 U.S. states. These coordinates will later help R position migration destinations on the interactive map.
+
+state_centers <- state_centers %>%
+  mutate(
+    lon = ifelse(abbr == "HI", -157.5, lon),
+    lat = ifelse(abbr == "HI", 20.9, lat)
+  )
+> This code manually adjusts Hawaii's geographic coordinates in your state reference table so that it appears in a more appropriate location on the interactive map.
+
+pandemic_points <- pandemic %>%
+  left_join(
+    state_centers,
+    by = c("destination_code" = "abbr")
+  ) %>%
+  filter(
+    !is.na(lon),
+    !is.na(lat)
+  ) %>%
+  mutate(
+    marker_size = scales::rescale(
+      estimated_migrants,
+      to = c(8, 40)
+    ),
+    hover_text = paste0(
+      "Destination: ", destination,
+      "<br>Origin: ", origin,
+      "<br>Estimated Migrants: ",
+      scales::comma(estimated_migrants),
+      "<br>Year: ", year
+    )
+  )
+> This code combines the foreign migration data with the geographic coordinates of each destination state and prepares the information needed to display migration points on the interactive map.
+
+fig4 <- plot_ly(
+  data = pandemic_points,
+  type = "scattergeo",
+  mode = "markers",
+  lon = ~lon,
+  lat = ~lat,
+  frame = ~year,
+  size = ~marker_size,
+  text = ~hover_text,
+  hoverinfo = "text",
+  marker = list(
+    color = "#56B4E9",
+    opacity = 1,
+    sizemode = "diameter",
+    line = list(
+      color = "#FFFFFF",
+      width = 1.5
+    )
+  )
+) %>%
+  layout(
+    title = list(
+      text = paste0(
+        "<b>Foreign Migration Into the United States</b>",
+        "<br><span style='font-size:14px;'>",
+        "Estimated foreign migration by destination state, 2021–2023",
+        "</span>"
+      ),
+      font = list(
+        size = 20,
+        color = "#FFFFFF"
+      ),
+      x = 0.5,
+      xanchor = "center",
+      y = 0.95,
+      yanchor = "top"
+    ),
+    margin = list(
+      t = 110,
+      b = 50
+    ),
+    geo = list(
+      scope = "usa",
+      projection = list(type = "albers usa"),
+      showland = TRUE,
+      landcolor = "#263746",
+      showlakes = TRUE,
+      lakecolor = "#101820",
+      bgcolor = "#101820",
+      subunitcolor = "#AAB7C4",
+      showcoastlines = TRUE,
+      coastlinecolor = "#AAB7C4"
+    ),
+    paper_bgcolor = "#101820",
+    plot_bgcolor = "#101820",
+    font = list(color = "#FFFFFF")
+  ) %>%
+  animation_opts(
+    frame = 1000,
+    transition = 0,
+    redraw = TRUE
+  ) %>%
+  animation_slider(
+    currentvalue = list(
+      prefix = "Year: ",
+      font = list(color = "#FFFFFF")
+    )
+  )
+> This code creates an animated, interactive map showing foreign migration into the United States by destination state. It uses circles (markers) to represent migration estimates, with larger circles indicating higher estimates. The map also includes a year slider so viewers can compare migration patterns from 2021–2023.
+
+fig4
+> Displays the completed map created by the previous code.
+
+
+
+
+
+
+
+
+
+
 # Directory:
 
 ### [Go Back Home](https://portfoliognat.github.io/Home/)
