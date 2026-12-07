@@ -1,6 +1,6 @@
 /*
  * starfield.js
- * Brighter, slightly larger, delicate twinkling stars.
+ * Larger, brighter stars with visible pulsing twinkle.
  * Stars remain stationary with no connecting lines or drifting.
  */
 
@@ -53,18 +53,19 @@
                 x: Math.random() * width,
                 y: Math.random() * height,
 
-                // Slightly larger star points.
-                radius: Math.random() * 1.4 + 0.65,
+                // Larger visible star points.
+                radius: Math.random() * 1.8 + 1.0,
 
                 color: starColors[
                     Math.floor(Math.random() * starColors.length)
                 ],
 
-                baseOpacity: Math.random() * 0.25 + 0.50,
+                baseOpacity: Math.random() * 0.20 + 0.55,
 
-                twinkleAmount: Math.random() * 0.35 + 0.25,
+                // Stronger brightness variation.
+                twinkleAmount: Math.random() * 0.40 + 0.35,
 
-                // Faster twinkling.
+                // Faster, staggered twinkling.
                 twinkleSpeed: Math.random() * 0.0018 + 0.0009,
 
                 phase: Math.random() * Math.PI * 2
@@ -74,31 +75,34 @@
 
     function drawStar(star, time, animate) {
         let opacity = star.baseOpacity;
+        let pulse = 0.5;
 
         if (animate) {
-            const twinkle = (
+            pulse = (
                 Math.sin(time * star.twinkleSpeed + star.phase) + 1
             ) / 2;
 
-            opacity += twinkle * star.twinkleAmount;
+            opacity += pulse * star.twinkleAmount;
         }
 
         opacity = Math.min(opacity, 1);
 
-        // Soft outer glow.
+        // Glow grows slightly as the star brightens.
+        const glowSize = star.radius * (3.5 + pulse * 2);
+
         context.beginPath();
         context.arc(
             star.x,
             star.y,
-            star.radius * 3.2,
+            glowSize,
             0,
             Math.PI * 2
         );
 
-        context.fillStyle = `rgba(${star.color}, ${opacity * 0.23})`;
+        context.fillStyle = `rgba(${star.color}, ${opacity * 0.20})`;
         context.fill();
 
-        // Bright central star point.
+        // Bright central star.
         context.beginPath();
         context.arc(
             star.x,
