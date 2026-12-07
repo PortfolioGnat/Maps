@@ -9,34 +9,35 @@ Below you will find visualizations based on international and national immigrati
 # Research:
 ![slide3](/slide3.png)
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-# Research:
-![slide3](/slide3.png)
-
 ![slide4](/slide4.png)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 ![slide5](/slide5.png)\
 Together, these ten countries accounted for approximately 55% of the U.S. immigrant population.
