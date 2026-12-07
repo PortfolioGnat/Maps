@@ -432,6 +432,8 @@ ___
 ![Visualization 2](/pandemic_foreign_animated.png)
 [Click here to view the interactive animated map](pandemic_domestic_animated.html)
 
+# Research:
+![slide25](/slide25.png)
 
 
 
