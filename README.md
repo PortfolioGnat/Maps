@@ -431,6 +431,10 @@ ___
 # **Visualization 4: Animated Map of Foreign Migration During the Pandemic 2021-2023**
 ![Visualization 2](/pandemic_foreign_animated.png)
 [Click here to view the interactive animated map](pandemic_domestic_animated.html)
+- The map highlights destination states; California, Texas, and Florida have especially large circles.
+- The year slider compares the years from 2021-2023.
+- The data is based on the ACS question about where a person lived one year earlier.
+- This is not a map of everyone who is foreign-born, nor does it identify each person's reason for moving.
 
 # Research:
 ![slide25](/slide25.png)
