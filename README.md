@@ -210,14 +210,15 @@ ___
 # **Visualization 3: Animated Map of Domestic Migration During the Pandemic 2021-2023**
 ![Visualization 2](/pandemic_domestic_animated.png)
 [Click here to view the interactive animated map](pandemic_domestic_animated.html)
-
-# Research:
-![slide16](/slide16.png)
 - Each curved line represents people moving from one state to another.
 - Line colors identify the regional destination.
 - The slide changes the year.
 - California, Texas, Florida, and large Northeastern states appear repeatedly in major routes.
 - A large flow is not the same as a net gain: a state can receive many movers while sending more out.
+
+# Research:
+![slide16](/slide16.png)
+
 
 
 
