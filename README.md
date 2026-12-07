@@ -213,6 +213,12 @@ ___
 
 # Research:
 ![slide16](/slide16.png)
+- Each curved line represents people moving from one state to another.
+- Line colors identify the regional destination.
+- The slide changes the year.
+- California, Texas, Florida, and large Northeastern states appear repeatedly in major routes.
+- A large flow is not the same as a net gain: a state can receive many movers while sending more out.
+
 
 
 
