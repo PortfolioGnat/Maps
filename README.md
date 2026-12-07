@@ -439,6 +439,12 @@ ___
 # Research:
 ![slide25](/slide25.png)
 
+![slide27](/slide27.png)
+- What the map counts:
+- People living in a U.S. state who reported living in a foreign country one year earlier. This can include foreign-born newcomers and U.S. citizens abroad.
+
+- What it does not show:
+- It does not show a person’s citizenship, legal status, country of birth, reason for moving, or whether they stayed permanently.
 
 
 
