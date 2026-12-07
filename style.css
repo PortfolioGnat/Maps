@@ -17,19 +17,47 @@ body {
     font-family: Arial, Helvetica, sans-serif;
     color: #E6EDF3;
     line-height: 1.7;
+    background-color: #050A16;
+}
+
+/* ========================================
+   FULL-PAGE VIDEO BACKGROUND
+======================================== */
+
+#video-background {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 0;
+    pointer-events: none;
+}
+
+#background-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+}
+
+/* DARK NAVY OVERLAY */
+
+#video-background::after {
+    content: "";
+    position: absolute;
+    inset: 0;
 
     background:
         linear-gradient(
-            rgba(5, 10, 22, 0.25),
-            rgba(5, 10, 22, 0.35)
-        ),
-        url("space-background.jpg");
+            180deg,
+            rgba(3, 10, 25, 0.52),
+            rgba(5, 14, 32, 0.62)
+        );
 
-    background-size: cover;
-    background-position: center center;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
-    background-color: #050A16;
+    z-index: 1;
 }
 
 /* ========================================
@@ -41,7 +69,7 @@ body {
     inset: 0;
     width: 100%;
     height: 100%;
-    z-index: 0;
+    z-index: 1;
     pointer-events: none;
 }
 
@@ -147,7 +175,7 @@ nav.sidebar a.active:hover {
 
 .page-content {
     position: relative;
-    z-index: 1;
+    z-index: 2;
 
     margin-left: 250px;
     min-height: 100vh;
@@ -450,10 +478,6 @@ footer {
 ======================================== */
 
 @media (max-width: 768px) {
-
-    body {
-        background-attachment: scroll;
-    }
 
     nav.sidebar {
         position: relative;
