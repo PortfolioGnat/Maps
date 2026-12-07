@@ -3,6 +3,15 @@ ___
 # Foreign and Domestic Migration Dataset
 Below you will find visualizations based on international and national immigration into and within the United States on a state-to-state basis.
 
+
+
+
+
+
+
+
+
+
 # **Visualization 1: Static Map of Foreign Immigration 2024**
 ![Visualization 1](/foreign_static_map.png)
 
@@ -65,6 +74,15 @@ fig1 <- plot_usmap(data = foreign_data, values = "estimate", color = "white") + 
 
 fig1
 > Displays the completed map created by the previous code.
+
+
+
+
+
+
+
+
+
 
 ___
 # **Visualization 2: Animated Map of Foreign Immigration 2010-2024**
@@ -179,49 +197,53 @@ fig2 <- plot_ly(
 fig2
 > Displays the completed map created by the previous code.
 
+
+
+
+
+
+
+
+
+
 ___
-# **Visualization 3: Animated Map of Foreign Immigration 2010-2024**
+# **Visualization 3: Animated Map of Domestic Migration During the Pandemic 2021-2023**
 ![Visualization 2](/pandemic_domestic_animated.png)
 [Click here to view the interactive animated map](pandemic_domestic_animated.html)
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 # Research:
-![slide10](/slide10.png)
+![slide16](/slide16.png)
 
-![slide12](/slide12.png)
-- **Constructive Criticism:** I believe the animated visualization improves upon the static version by adding additional information in the visual for readers who do not know rates of international travel into the United States by showing them activity throughout the years, which can be useful, on top of the extra research done in the above information.
-- I also believe that the title and subtitle could have been larger for readers.
 
-![slide13](/slide13.png)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 ## References:
 - [U.S. Census Bureau. (n.d.). State-to-state migration flows.](https://www.census.gov/data/tables/time-series/demo/geographic-mobility/state-to-state-migration.html?utm_source=chatgpt.com)
