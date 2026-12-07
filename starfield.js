@@ -1,6 +1,6 @@
 /*
  * starfield.js
- * Brighter, delicate, faster twinkling stars.
+ * Brighter, slightly larger, delicate twinkling stars.
  * Stars remain stationary with no connecting lines or drifting.
  */
 
@@ -53,19 +53,18 @@
                 x: Math.random() * width,
                 y: Math.random() * height,
 
-                radius: Math.random() * 1.15 + 0.45,
+                // Slightly larger star points.
+                radius: Math.random() * 1.4 + 0.65,
 
                 color: starColors[
                     Math.floor(Math.random() * starColors.length)
                 ],
 
-                // Brighter baseline visibility.
                 baseOpacity: Math.random() * 0.25 + 0.50,
 
-                // More noticeable brightness changes.
                 twinkleAmount: Math.random() * 0.35 + 0.25,
 
-                // Retains the faster twinkling speed.
+                // Faster twinkling.
                 twinkleSpeed: Math.random() * 0.0018 + 0.0009,
 
                 phase: Math.random() * Math.PI * 2
@@ -86,9 +85,8 @@
 
         opacity = Math.min(opacity, 1);
 
-        // Soft, brighter outer glow.
+        // Soft outer glow.
         context.beginPath();
-
         context.arc(
             star.x,
             star.y,
@@ -100,9 +98,8 @@
         context.fillStyle = `rgba(${star.color}, ${opacity * 0.23})`;
         context.fill();
 
-        // Crisp, luminous center.
+        // Bright central star point.
         context.beginPath();
-
         context.arc(
             star.x,
             star.y,
@@ -125,7 +122,6 @@
 
     function animate(time) {
         drawStars(time, true);
-
         animationFrame = window.requestAnimationFrame(animate);
     }
 
