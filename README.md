@@ -65,12 +65,7 @@ subtitle_text <- paste("Based on US Census ACS Survey")
 > This creates title and subtitle text for the visualization.
 
 fig1 <- plot_usmap(data = foreign_data, values = "estimate", color = "white") + scale_fill_continuous(low = "darkblue", high = "yellow", name = "Number of People", label = scales::comma) + theme(legend.position = "right", panel.background = element_blank()) + labs(title = title_text, subtitle = subtitle_text) + theme(panel.background = element_rect(fill = 'lightgrey', color = NA), plot.title = element_text(size = 20, face = "bold"), plot.subtitle = element_text(size = 14), legend.title = element_text(size = 11), legend.text = element_text(size = 10))
-> **This defines what type of visualization is being created:**\
-> Creates the map,\
-> Customizes the color scale,\
-> Customizes the legend and the background,\
-> Adds the title and subtitle,\
-> And customizes the appearance.
+> This code creates a static map of the United States showing foreign migration by destination state. It uses different colors to represent the estimated number of people in each state.
 
 fig1
 > Displays the completed map created by the previous code.
@@ -184,15 +179,7 @@ fig2 <- plot_ly(
       prefix = "Year: "
     )
   )
-> **This defines what type of visualization is being created:**\
-> Creates the interactive map,\
-> Customizes the hover information,\
-> Sets the color scale limits,\
-> Customizes the color legend,\
-> Customizes the map layout,\
-> Adjusts spacing and map appearance,\
-> Customizes the animation,\
-> And adds the year slider.
+> This code creates an animated, interactive choropleth map showing foreign migration into different U.S. states. It uses different shades to represent the estimated number of people in each state and allows viewers to compare migration patterns across different years.
 
 fig2
 > Displays the completed map created by the previous code.
@@ -231,6 +218,206 @@ ___
 ![slide21](/slide21.png)
 - These factors help explain the pattern, but the flow map alone cannot prove why any individual moved.
 
+## References:
+- [Berube, A. (2024, September 6). How the pandemic changed—and didn’t change—where Americans are moving. Brookings.](https://www.brookings.edu/articles/how-the-pandemic-changed-and-didnt-change-where-americans-are-moving/?utm_source=chatgpt.com)
+- [Foster, T. B., Fiorio, L., & Ellis, M. (2024, September). Internal migration in the U.S. during the COVID-19 pandemic (CES Working Paper No. 24-50). U.S. Census Bureau.](https://www.census.gov/library/working-papers/2024/adrm/CES-WP-24-50.html?utm_source=chatgpt.com)
+- [Frost, R. (2025, March 26). Five ways residential mobility has changed in the pandemic era. Harvard Joint Center for Housing Studies.](https://www.jchs.harvard.edu/blog/five-ways-residential-mobility-has-changed-pandemic-era?utm_source=chatgpt.com)
+- [Ismail, M. S. (2023, November 21). Number and percentage of state-to-state movers increased between 2021 and 2022. U.S. Census Bureau.](https://www.census.gov/library/stories/2023/11/state-to-state-migration.html?utm_source=chatgpt.com)
+- [Kerns-D’Amore, K., Marshall, J., & McKenzie, B. (2022, March 7). Pandemic did not disrupt decline in rate of people moving. U.S. Census Bureau.](https://www.census.gov/library/stories/2022/03/united-states-migration-continued-decline-from-2020-to-2021.html?utm_source=chatgpt.com)
+- [Lavelle, M., & Kepner, E. (2022, July 7). U.S. migration patterns before and after the start of the COVID-19 pandemic. Federal Reserve Bank of Chicago.](https://www.chicagofed.org/publications/blogs/midwest-economy/2022/migration-before-and-during-pandemic?utm_source=chatgpt.com)
+- [Li, W., & Su, Y. (2021, Fourth Quarter). Largest Texas metros lure big-city, coastal migrants during pandemic. Federal Reserve Bank of Dallas.](https://www.dallasfed.org/research/swe/2021/swe2104/swe2104b?utm_source=chatgpt.com)
+- [U.S. Census Bureau. (n.d.). State-to-state migration flows.](https://www.census.gov/data/tables/time-series/demo/geographic-mobility/state-to-state-migration.html?utm_source=chatgpt.com)
+
+## RStudio Code for Visualization 3:
+
+library(ggplot2)\
+library(plotly)\
+library(stringr)\
+library(dplyr)\
+library(usmap)\
+library(scales)
+> This loads all of the necessary libraries so that we can work.
+
+pandemic <- read.csv("dat2002/data/State_to_State_Migration_2020_2023.csv")
+> This creates a new dataset from a JupyterLab file.
+
+pandemic <- pandemic %>%
+  filter(
+    year %in% 2021:2023,
+    !is.na(estimate),
+    from_state != to_state
+  )
+> This code filters the pandemic dataset so that it only keeps the records needed for migration analysis.
+
+state_centers <- data.frame(
+  abbr = state.abb,
+  lon = state.center$x,
+  lat = state.center$y
+)
+> This code creates a small reference table containing the abbreviations and geographic coordinates for each U.S. state.
+
+pandemic_routes <- pandemic %>%
+  left_join(
+    state_centers,
+    by = c("from_state_code" = "abbr")
+  ) %>%
+  rename(
+    lon_from = lon,
+    lat_from = lat
+  ) %>%
+  left_join(
+    state_centers,
+    by = c("to_state_code" = "abbr")
+  ) %>%
+  rename(
+    lon_to = lon,
+    lat_to = lat
+  ) %>%
+  filter(
+    !is.na(lon_from),
+    !is.na(lat_from),
+    !is.na(lon_to),
+    !is.na(lat_to)
+  )
+> This code adds geographic coordinates for both the starting state and destination state to your migration dataset. This allows R to know where each migration route begins and ends when creating the map.
+
+top_routes <- pandemic_routes %>%
+  group_by(year) %>%
+  slice_max(
+    order_by = estimate,
+    n = 40,
+    with_ties = FALSE
+  ) %>%
+  ungroup() %>%
+  mutate(
+    route_id = paste(
+      year,
+      from_state_code,
+      to_state_code,
+      sep = "_"
+    ),
+    line_width = scales::rescale(
+      estimate,
+      to = c(1, 6)
+    ),
+    hover_text = paste0(
+      "From: ", from_state,
+      "<br>To: ", to_state,
+      "<br>Estimated Migrants: ",
+      scales::comma(estimate),
+      "<br>Year: ", year
+    )
+  )
+> This code identifies the 40 largest interstate migration routes for each year and prepares additional information to customize how those routes appear on the interactive map.
+
+route_lines <- bind_rows(
+  lapply(seq_len(nrow(top_routes)), function(i) {
+    route <- top_routes[i, ]
+    t <- seq(0, 1, length.out = 25)
+    dx <- route$lon_to - route$lon_from
+    dy <- route$lat_to - route$lat_from
+    curve_offset <- 0.12
+    
+    data.frame(
+      year = route$year,
+      route_id = route$route_id,
+      to_state_region = route$to_state_region,
+      line_width = route$line_width,
+      lon = route$lon_from +
+        t * dx +
+        curve_offset * dy * sin(pi * t),
+      lat = route$lat_from +
+        t * dy -
+        curve_offset * dx * sin(pi * t),
+      hover_text = route$hover_text
+    )
+  })
+)
+> This code creates the curved lines that represent migration routes on the animated map. It takes the top migration routes and generates multiple coordinate points along each route so the lines appear curved instead of straight.
+
+fig3 <- plot_ly(
+  data = route_lines,
+  type = "scattergeo",
+  mode = "lines",
+  lon = ~lon,
+  lat = ~lat,
+  split = ~route_id,
+  frame = ~year,
+  color = ~to_state_region,
+  colors = c(
+    "Northeast" = "#56B4E9",
+    "Midwest" = "#E69F00",
+    "South" = "#009E73",
+    "West" = "#CC79A7"
+  ),
+  text = ~hover_text,
+  hoverinfo = "text",
+  opacity = 1
+) %>%
+  layout(
+    title = list(
+      text = paste0(
+        "<b>Top 40 State-to-State Pandemic Migration Flows</b>",
+        "<br><span style='font-size:14px;'>",
+        "Interstate migration across the United States during the pandemic, 2021–2023",
+        "</span>"
+      ),
+      font = list(
+        size = 20,
+        color = "white"
+      ),
+      x = 0.5,
+      xanchor = "center",
+      y = 0.95,
+      yanchor = "top"
+    ),
+    margin = list(
+      t = 110,
+      b = 50
+    ),
+    geo = list(
+      scope = "usa",
+      projection = list(type = "albers usa"),
+      showland = TRUE,
+      landcolor = "#263746",
+      showlakes = TRUE,
+      lakecolor = "#101820",
+      bgcolor = "#101820",
+      subunitcolor = "#AAB7C4",
+      showcoastlines = TRUE,
+      coastlinecolor = "#AAB7C4"
+    ),
+    paper_bgcolor = "#101820",
+    plot_bgcolor = "#101820",
+    font = list(color = "white")
+  ) %>%
+  animation_opts(
+    frame = 1000,
+    transition = 0,
+    redraw = TRUE
+  ) %>%
+  animation_slider(
+    currentvalue = list(prefix = "Year: ")
+  )
+  > This code creates the animated, interactive migration map using the curved routes you generated in the previous step. It displays the top 40 interstate migration routes for each year from 2021–2023, with colors representing the destination regions.
+
+fig3 <- plotly_build(fig3)
+> This line converts the Plotly visualization into a fully built Plotly object, allowing for access to and modification of its individual components.
+
+for (i in seq_along(fig3$x$data)) {
+  route_id <- fig3$x$data[[i]]$name
+  route_width <- top_routes %>%
+    filter(route_id == !!route_id) %>%
+    pull(line_width)
+  
+  if (length(route_width) > 0) {
+    fig3$x$data[[i]]$line$width <- route_width[1]
+  }
+}
+> This code adjusts the thickness of each migration route on the map based on the estimated number of migrants. It goes through the individual routes and applies the line widths calculated earlier in top_routes.
+
+fig3
+> Displays the completed map created by the previous code.
 
 
 
@@ -240,48 +427,10 @@ ___
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+___
+# **Visualization 4: Animated Map of Foreign Migration During the Pandemic 2021-2023**
+![Visualization 2](/pandemic_foreign_animated.png)
+[Click here to view the interactive animated map](pandemic_domestic_animated.html)
 
 
 
