@@ -74,6 +74,9 @@ ___
 # Research:
 ![slide10](/slide10.png)
 
+![slide12](/slide12.png)
+- **Constructive Criticism:** I believe the animated visualization improves upon the static version by adding additional information in the visual for readers who do not know rates of international travel into the United States by showing them activity throughout the years, which can be useful, on top of the extra research done in the above information.
+- I also believe that the title and subtitle could have been larger for readers.
 
 
 
