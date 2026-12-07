@@ -226,6 +226,7 @@ ___
 
 ![slide19](/slide19.png)
 
+![slide20](/slide20.png)
 
 
 
@@ -256,104 +257,7 @@ ___
 
 
 
-## References:
-- [U.S. Census Bureau. (n.d.). State-to-state migration flows.](https://www.census.gov/data/tables/time-series/demo/geographic-mobility/state-to-state-migration.html?utm_source=chatgpt.com)
-- [Batalova, J. (2026, March 12). Frequently requested statistics on immigrants and immigration in the United States. Migration Policy Institute.](https://www.migrationpolicy.org/journal/spotlight/frequently-requested-statistics-immigrants-and-immigration-united-states)
-- [Light, I. (2007, October 9). How Los Angeles deflected Mexican immigrants to the American heartland. Migration Policy Institute.](https://www.migrationpolicy.org/journal/feature/how-los-angeles-deflected-mexican-immigrants-american-heartland)
-- [Monras, J. (2023, July 3). Why immigration is an urban phenomenon. Federal Reserve Bank of San Francisco.](https://www.frbsf.org/research-and-insights/publications/economic-letter/2023/07/why-immigration-is-an-urban-phenomenon/)
 
-## RStudio Code for Visualization 2:
-
-library(ggplot2)\
-library(plotly)\
-library(stringr)\
-library(dplyr)\
-library(usmap)
-> This loads all of the necessary libraries so that we can work.
-
-foreign_data <- read.csv('~/shared/State_to_State_Migration_With_Foreign_Countries.csv')
-> This creates a new dataset from a JupyterLab file.
-
-foreign_data <- foreign_data %>% filter(from_state == 'Foreign Country')
-> This filters the migration data to only include foreign migration records.
-
-foreign_data <- foreign_data %>% rename(state=to_state)
-> Renames column "state" ---> "to_state".
-
-title_text <- paste("Migration to United States from Foreign Countries 2010 - 2024")
-subtitle_text <- paste("Based on US Census ACS Survey")
-> This creates title and subtitle text for the visualization.
-
-fig2 <- plot_ly(
-  data = foreign_data,
-  type = "choropleth",
-  locationmode = "USA-states",
-  locations = ~to_state_code,
-  z = ~estimate,
-  frame = ~year,
-  text = ~paste(
-    state,
-    "<br>Number of People:",
-    scales::comma(estimate)
-  ),
-  hoverinfo = "text",
-  zmin = 0,
-  zmax = 300000,
-  colorbar = list(
-    title = list(
-      text = "Number of People",
-      font = list(size = 11)
-    ),
-    tickfont = list(size = 10)
-  )
-) %>%
-  layout(
-    title = list(
-      text = paste0(
-        "<b>", title_text, "</b>",
-        "<br><span style='font-size:14px;'>",
-        subtitle_text,
-        "</span>"
-      ),
-      font = list(size = 20),
-      x = 0.5,
-      xanchor = "center",
-      y = 0.95,
-      yanchor = "top"
-    ),
-    margin = list(
-      t = 110,
-      b = 50
-    ),
-    geo = list(
-      scope = "usa",
-      projection = list(type = "albers usa"),
-      showlakes = TRUE,
-      lakecolor = toRGB("white")
-    )
-  ) %>%
-  animation_opts(
-    frame = 1000,
-    transition = 0,
-    redraw = TRUE
-  ) %>%
-  animation_slider(
-    currentvalue = list(
-      prefix = "Year: "
-    )
-  )
-> **This defines what type of visualization is being created:**\
-> Creates the interactive map,\
-> Customizes the hover information,\
-> Sets the color scale limits,\
-> Customizes the color legend,\
-> Customizes the map layout,\
-> Adjusts spacing and map appearance,\
-> Customizes the animation,\
-> And adds the year slider.
-
-fig2
-> Displays the completed map created by the previous code.
 
 
 
