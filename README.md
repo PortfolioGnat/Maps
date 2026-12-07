@@ -228,6 +228,8 @@ ___
 
 ![slide20](/slide20.png)
 
+![slide21](/slide21.png)
+- These factors help explain the pattern, but the flow map alone cannot prove why any individual moved.
 
 
 
