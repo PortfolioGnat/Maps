@@ -443,12 +443,10 @@ ___
 - What the map counts: People living in a U.S. state who reported living in a foreign country one year earlier. This can include foreign-born newcomers and U.S. citizens abroad.
 - What it does not show: It does not show a person’s citizenship, legal status, country of birth, reason for moving, or whether they stayed permanently.
 
-
-
-
-
-
-
+![slide28](/slide28.png)
+- A consular closure refers to the temporary or permanent shutdown of a diplomatic mission visa-issuing and consular services, often due to holidays, training, policy changes, or strategic decisions.
+- The 2021-2023 map shouldn’t be described as a simple pandemic-era surge.
+- It captures a period of restrictions easing and migration recovering from the international lockdowns.
 
 # Directory:
 
