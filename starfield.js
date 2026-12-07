@@ -1,0 +1,142 @@
+/*
+ * starfield.js
+ * A quiet, delicate starfield for the Maps website background.
+ * Stars stay in place and gently twinkle; no connecting lines or drifting.
+ */
+
+(() => {
+    const canvas = document.getElementById("particle-canvas");
+
+    if (!canvas) return;
+
+    const context = canvas.getContext("2d");
+    if (!context) return;
+
+    let width = window.innerWidth;
+    let height = window.innerHeight;
+    let stars = [];
+    let animationFrame = null;
+    let pixelRatio = 1;
+
+    const starCount = 115;
+    const prefersReducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    );
+
+    const starColors = [
+        "255, 255, 255",  // soft white
+        "255, 244, 220",  // warm champagne
+        "255, 232, 190"   // pale gold
+    ];
+
+    function resizeCanvas() {
+        pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+
+        canvas.width = Math.round(width * pixelRatio);
+        canvas.height = Math.round(height * pixelRatio);
+        canvas.style.width = `${width}px`;
+        canvas.style.height = `${height}px`;
+
+        context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+    }
+
+    function createStars() {
+        stars = [];
+
+        for (let i = 0; i < starCount; i++) {
+            stars.push({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                radius: Math.random() * 1.05 + 0.35,
+                color: starColors[
+                    Math.floor(Math.random() * starColors.length)
+                ],
+                baseOpacity: Math.random() * 0.38 + 0.22,
+                twinkleAmount: Math.random() * 0.38 + 0.12,
+                twinkleSpeed: Math.random() * 0.0012 + 0.00035,
+                phase: Math.random() * Math.PI * 2
+            });
+        }
+    }
+
+    function drawStar(star, time, animate) {
+        let opacity = star.baseOpacity;
+
+        if (animate) {
+            const twinkle = (
+                Math.sin(time * star.twinkleSpeed + star.phase) + 1
+            ) / 2;
+
+            opacity += twinkle * star.twinkleAmount;
+        }
+
+        opacity = Math.min(opacity, 0.9);
+
+        // Soft halo.
+        context.beginPath();
+        context.arc(
+            star.x,
+            star.y,
+            star.radius * 2.2,
+            0,
+            Math.PI * 2
+        );
+        context.fillStyle = `rgba(${star.color}, ${opacity * 0.10})`;
+        context.fill();
+
+        // Small, crisp star point.
+        context.beginPath();
+        context.arc(
+            star.x,
+            star.y,
+            star.radius,
+            0,
+            Math.PI * 2
+        );
+        context.fillStyle = `rgba(${star.color}, ${opacity})`;
+        context.fill();
+    }
+
+    function drawStars(time = 0, animate = true) {
+        context.clearRect(0, 0, width, height);
+
+        for (const star of stars) {
+            drawStar(star, time, animate);
+        }
+    }
+
+    function animate(time) {
+        drawStars(time, true);
+        animationFrame = window.requestAnimationFrame(animate);
+    }
+
+    function initializeStarfield() {
+        if (animationFrame !== null) {
+            window.cancelAnimationFrame(animationFrame);
+            animationFrame = null;
+        }
+
+        resizeCanvas();
+        createStars();
+
+        if (prefersReducedMotion.matches) {
+            drawStars(0, false);
+            return;
+        }
+
+        animationFrame = window.requestAnimationFrame(animate);
+    }
+
+    window.addEventListener("resize", initializeStarfield);
+
+    if (typeof prefersReducedMotion.addEventListener === "function") {
+        prefersReducedMotion.addEventListener(
+            "change",
+            initializeStarfield
+        );
+    }
+
+    initializeStarfield();
+})();
