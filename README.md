@@ -12,11 +12,11 @@ Below you will find visualizations based on international and national immigrati
 ![slide4](/slide4.png)
 
 ![slide5](/slide5.png)
-- Together, these ten countries accounted for approximately 55% of the U.S. immigrant population.\
-- **Key finding:** Immigration to the United States reflects significant populations from both Latin America and Asia.\
-- Continuing from the previous slide, this table highlights additional countries that contribute to the foreign-born population in the United States.\
-- Several countries, including El Salvador, Vietnam, Guatemala, and the Dominican Republic, each account for approximately 3% of the foreign-born population. Colombia represents approximately 2%.\
-- Although these percentages are smaller than those shown on the previous slide, they still represent substantial communities of people living throughout the United States.\
+- Together, these ten countries accounted for approximately 55% of the U.S. immigrant population.
+- **Key finding:** Immigration to the United States reflects significant populations from both Latin America and Asia.
+- Continuing from the previous slide, this table highlights additional countries that contribute to the foreign-born population in the United States.
+- Several countries, including El Salvador, Vietnam, Guatemala, and the Dominican Republic, each account for approximately 3% of the foreign-born population. Colombia represents approximately 2%.
+- Although these percentages are smaller than those shown on the previous slide, they still represent substantial communities of people living throughout the United States.
 - Together, these findings show that the immigrant population comes from a wide range of countries, particularly across Latin America and Asia. This helps illustrate the diversity of backgrounds and experiences within the United States.
 
 ![slide6](/slide6.png)
