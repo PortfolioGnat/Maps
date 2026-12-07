@@ -224,6 +224,7 @@ ___
 - 8.2M people moved between states in 2022
 - 19.9% of all movers crossed state lines in 2022
 
+![slide19](/slide19.png)
 
 
 
