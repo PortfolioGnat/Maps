@@ -450,6 +450,9 @@ ___
 
 ![slide29](/slide29.png)
 
+![slide30](/slide30.png)
+- In 2022: California had 10.4 million foreign-born residents; Texas had 5.2 million foreign-born residents; and Florida had 4.8 million foreign-born residents.
+
 # Directory:
 
 ### [Go Back Home](https://portfoliognat.github.io/Home/)
