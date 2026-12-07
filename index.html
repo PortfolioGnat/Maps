@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="A portfolio of data visualization projects, including MPG, Gini coefficient, and migration datasets."
+    >
+
+    <title>My Data Visualization Portfolio</title>
+
+    <!-- Main Website Styling -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Mobile Navigation Styling -->
+    <link rel="stylesheet" href="mobile-nav.css">
+
+</head>
+
+<body>
+
+    <!-- PARTICLE BACKGROUND -->
+
+    <canvas id="particle-canvas"></canvas>
+
+    <!-- ========================================
+         MOBILE MENU BUTTON
+    ======================================== -->
+
+    <button
+        type="button"
+        class="mobile-menu-toggle"
+        id="mobile-menu-toggle"
+        aria-label="Open navigation menu"
+        aria-controls="sidebar-navigation"
+        aria-expanded="false"
+    >
+        &#9776;
+    </button>
+
+    <!-- MOBILE MENU BACKDROP -->
+
+    <div
+        class="mobile-nav-backdrop"
+        id="mobile-nav-backdrop"
+        aria-hidden="true"
+    ></div>
+
+    <!-- ========================================
+         SIDEBAR NAVIGATION
+    ======================================== -->
+
+    <nav class="sidebar" id="sidebar-navigation">
+
+        <h2>My Portfolio</h2>
+
+        <a href="#home">Home</a>
+
+        <a href="#welcome">Welcome</a>
+
+        <a href="#projects">Dataset Projects</a>
+
+        <h3>References</h3>
+
+        <a href="#references">All References</a>
+
+        <a href="#color-references">Color References</a>
+
+        <a href="#mpg-references">MPG Dataset</a>
+
+        <a href="#gini-references">Gini Dataset</a>
+
+        <a href="#map-references">Map Datasets</a>
+
+    </nav>
+
+    <!-- ========================================
+         MAIN WEBSITE CONTENT
+    ======================================== -->
+
+    <div class="page-content">
+
+        <!-- HEADER -->
+
+        <header id="home">
+
+            <h1>My Data Visualization Portfolio</h1>
+
+            <p>
+                Exploring data through visualization and analysis.
+            </p>
+
+        </header>
+
+        <main>
+
+            <!-- WELCOME SECTION -->
+
+            <section id="welcome">
+
+                <h2>Welcome to My Universe!</h2>
+
+                <p>
+                    Welcome to my universe of Data Visualization Projects!
+                </p>
+
+                <p>
+                    This page includes links to my other repositories.
+                    They are categorized by dataset so the visualization
+                    information is consistent and easier to follow.
+                </p>
+
+                <p>
+                    I will also include a quick list of resources so
+                    people can explore the tools I used.
+                </p>
+
+            </section>
+
+            <!-- DATASET PROJECTS -->
+
+            <section id="projects">
+
+                <h2>Dataset Projects</h2>
+
+                <p>
+                    Explore my individual data visualization projects.
+                </p>
+
+                <ul>
+
+                    <li>
+                        <a
+                            href="https://portfoliognat.github.io/MPG/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            MPG (Miles Per Gallon) Dataset
+                        </a>
+                    </li>
+
+                    <li>
+                        <a
+                            href="https://portfoliognat.github.io/Gini/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            Gini Coefficient Dataset
+                        </a>
+                    </li>
+
+                    <li>
+                        <a
+                            href="https://portfoliognat.github.io/Maps/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            Map Datasets
+                        </a>
+                    </li>
+
+                </ul>
+
+            </section>
+
+            <!-- REFERENCES INTRODUCTION -->
+
+            <section id="references">
+
+                <h2>References</h2>
+
+                <p>
+                    The following resources were used throughout my
+                    data visualization projects. They include color
+                    tools, technical documentation, datasets, and
+                    research publications.
+                </p>
+
+            </section>
+
+            <!-- COLOR REFERENCES -->
+
+            <section id="color-references">
+
+                <h2>Color References</h2>
+
+                <p>
+                    These resources helped with selecting colors,
+                    evaluating contrast, and improving accessibility
+                    in my visualizations.
+                </p>
+
+                <ul>
+
+                    <li>
+                        HTML Color Codes. Color Picker Tool.
+                        <a
+                            href="https://htmlcolorcodes.com/color-picker/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            View Resource
+                        </a>
+                    </li>
+
+                    <li>
+                        W3Schools. HTML Color Converter.
+                        <a
+                            href="https://www.w3schools.com/colors/colors_converter.asp"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            View Resource
+                        </a>
+                    </li>
+
+                    <li>
+                        WebAIM. Contrast Checker.
+                        <a
+                            href="https://webaim.org/resources/contrastchecker/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            View Resource
+                        </a>
+                    </li>
+
+                    <li>
+                        ggplot2. Colour and Fill Scales Documentation.
+                        <a
+                            href="https://ggplot2.tidyverse.org/reference/aes_colour_fill_alpha.html"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            View Resource
+                        </a>
+                    </li>
+
+                    <li>
+                        Viridis Color Scales. Introduction and Vignette.
+                        <a
+                            href="https://cran.r-project.org/web/packages/viridis/vignettes/intro-to-viridis.html"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            View Resource
+                        </a>
+                    </li>
+
+                    <li>
+                        World Wide Web Consortium (W3C).
+                        Understanding Non-text Contrast.
+                        <a
+                            href="https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            View Resource
+                        </a>
+                    </li>
+
+                </ul>
+
+            </section>
+
+            <!-- MPG REFERENCES -->
+
+            <section id="mpg-references">
+
+                <h2>MPG Dataset References</h2>
+
+                <p>
+                    This project explores vehicle fuel economy
+                    information and comparisons.
+                </p>
+
+                <ul>
+
+                    <li>
+                        U.S. Department of Energy and U.S. Environmental
+                        Protection Agency. FuelEconomy.gov.
+                        <a
+                            href="https://www.fueleconomy.gov/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            View Resource
+                        </a>
+                    </li>
+
+                </ul>
+
+            </section>
+
+            <!-- GINI REFERENCES -->
+
+            <section id="gini-references">
+
+                <h2>Gini Coefficient References</h2>
+
+                <p>
+                    These resources provide background information
+                    about the Gini coefficient and smoothing methods
+                    used in data visualization.
+                </p>
+
+                <ul>
+
+                    <li>
+                        Wikipedia. Gini Coefficient.
+                        <a
+                            href="https://en.wikipedia.org/wiki/Gini_coefficient"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            View Resource
+                        </a>
+                    </li>
+
+                    <li>
+                        Wikipedia. Smoothing.
+                        <a
+                            href="https://en.wikipedia.org/wiki/Smoothing"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            View Resource
+                        </a>
+                    </li>
+
+                </ul>
+
+            </section>
+
+            <!-- MAP AND MIGRATION REFERENCES -->
+
+            <section id="map-references">
+
+                <h2>Map and Migration Dataset References</h2>
+
+                <p>
+                    These resources support the migration and
+                    geographic data visualizations, including
+                    international immigration and domestic
+                    state-to-state migration.
+                </p>
+
+                <h3>International Immigration and Migration</h3>
+
+                <ul>
+
+                    <li>
+                        Batalova (2026). Migration Policy Institute.
+                        Research on immigration and migration trends.
+                        <a
+                            href="https://www.migrationpolicy.org/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            View Publisher
+                        </a>
+                    </li>
+
+                    <li>
+                        Schumacher et al. (2023). KFF and Los Angeles
+                        Times Survey.
+                        <a
+                            href="https://www.kff.org/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            View Publisher
+                        </a>
+                    </li>
+
+                    <li>
+                        Light (2007). Migration Policy Institute.
+                        <a
+                            href="https://www.migrationpolicy.org/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            View Publisher
+                        </a>
+                    </li>
+
+                    <li>
+                        Monras (2023). Federal Reserve Bank of San Francisco.
+                        <a
+                            href="https://www.frbsf.org/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            View Publisher
+                        </a>
+                    </li>
+
+                    <li>
+                        U.S. Census Bureau (2021).
+                        Net International Migration.
+                        <a
+                            href="https://www.census.gov/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            View Publisher
+                        </a>
+                    </li>
+
+                    <li>
+                        U.S. Census Bureau (2022).
+                        Net Migration.
+                        <a
+                            href="https://www.census.gov/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            View Publisher
+                        </a>
+                    </li>
+
+                    <li>
+                        U.S. Census Bureau (2024).
+                        How Immigrants Are Dispersed Across the United States.
+                        <a
+                            href="https://www.census.gov/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            View Publisher
+                        </a>
+                    </li>
+
+                    <li>
+                        U.S. Census Bureau (2024).
+                        American Community Survey Methodology.
+                        <a
+                            href="https://www.census.gov/programs-surveys/acs/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            View Resource
+                        </a>
+                    </li>
+
+                    <li>
+                        U.S. Census Bureau.
+                        The Foreign-Born Population.
+                        American Community Survey Reports, ACSBR-019.
+                        <a
+                            href="https://www.census.gov/topics/population/foreign-born.html"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            View Resource
+                        </a>
+                    </li>
+
+                    <li>
+                        National Academies of Sciences, Engineering,
+                        and Medicine (2017).
+                        The Economic and Fiscal Consequences of Immigration.
+                        <a
+                            href="https://nap.nationalacademies.org/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            View Publisher
+                        </a>
+                    </li>
+
+                </ul>
+
+                <h3>Domestic and Interstate Migration</h3>
+
+                <ul>
+
+                    <li>
+                        Berube (2024). Brookings Institution.
+                        <a
+                            href="https://www.brookings.edu/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            View Publisher
+                        </a>
+                    </li>
+
+                    <li>
+                        Foster, Fiorio, and Ellis (2024).
+                        U.S. Census Bureau Center for Economic Studies.
+                        Working Paper 24-50.
+                        <a
+                            href="https://www.census.gov/topics/research.html"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            View Resource
+                        </a>
+                    </li>
+
+                    <li>
+                        Frost (2025). Harvard Joint Center for Housing Studies.
+                        <a
+                            href="https://www.jchs.harvard.edu/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            View Publisher
+                        </a>
+                    </li>
+
+                    <li>
+                        Ismail (2023). U.S. Census Bureau.
+                        Research on movers and migration.
+                        <a
+                            href="https://www.census.gov/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            View Publisher
+                        </a>
+                    </li>
+
+                    <li>
+                        Kerns-D'Amore et al. (2022).
+                        U.S. Census Bureau.
+                        Pandemic-related mobility research.
+                        <a
+                            href="https://www.census.gov/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            View Publisher
+                        </a>
+                    </li>
+
+                    <li>
+                        Lavelle and Kepner (2022).
+                        Federal Reserve Bank of Chicago.
+                        <a
+                            href="https://www.chicagofed.org/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            View Publisher
+                        </a>
+                    </li>
+
+                    <li>
+                        Li and Su (2021).
+                        Federal Reserve Bank of Dallas.
+                        <a
+                            href="https://www.dallasfed.org/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            View Publisher
+                        </a>
+                    </li>
+
+                    <li>
+                        U.S. Census Bureau (2026).
+                        State-to-State Migration Flows.
+                        <a
+                            href="https://www.census.gov/topics/population/migration/guidance/state-to-state-migration-flows.html"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            View Resource
+                        </a>
+                    </li>
+
+                    <li>
+                        U.S. Census Bureau.
+                        State-to-State Migration Flows Data.
+                        <a
+                            href="https://www.census.gov/topics/population/migration/guidance/state-to-state-migration-flows.html"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            View Resource
+                        </a>
+                    </li>
+
+                    <li>
+                        Migration Policy Institute (2025).
+                        Immigrant Statistics and Research.
+                        <a
+                            href="https://www.migrationpolicy.org/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            View Publisher
+                        </a>
+                    </li>
+
+                </ul>
+
+            </section>
+
+        </main>
+
+        <!-- FOOTER -->
+
+        <footer>
+
+            <p>My Data Visualization Portfolio</p>
+
+            <p>
+                Exploring data through visualization and analysis.
+            </p>
+
+        </footer>
+
+    </div>
+
+    <!-- ========================================
+         JAVASCRIPT
+    ======================================== -->
+
+    <script src="reveal.js"></script>
+
+    <script src="navigation.js"></script>
+
+    <script src="mobile-nav.js"></script>
+
+    <script src="particles.js"></script>
+
+</body>
+
+</html>
