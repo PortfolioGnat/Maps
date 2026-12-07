@@ -11,7 +11,7 @@ Below you will find visualizations based on international and national immigrati
 
 ![slide4](/slide4.png)
 
-![slide5](/slide5.png)\
+![slide5](/slide5.png)
 - Together, these ten countries accounted for approximately 55% of the U.S. immigrant population.\
 - **Key finding:** Immigration to the United States reflects significant populations from both Latin America and Asia.\
 - Continuing from the previous slide, this table highlights additional countries that contribute to the foreign-born population in the United States.\
@@ -19,41 +19,11 @@ Below you will find visualizations based on international and national immigrati
 - Although these percentages are smaller than those shown on the previous slide, they still represent substantial communities of people living throughout the United States.\
 - Together, these findings show that the immigrant population comes from a wide range of countries, particularly across Latin America and Asia. This helps illustrate the diversity of backgrounds and experiences within the United States.
 
-![slide6](/slide6.png)\
+![slide6](/slide6.png)
 - **Key finding:** Economic opportunities were the most frequently reported major reason for immigrating. However, the survey shows that immigration decisions are influenced by several factors, including family, education, and personal safety.
 
-![slide7](/slide7.png)\
+![slide7](/slide7.png)
 - **Overall interpretation:** International migration is influenced by a combination of personal, economic, educational, and family-related circumstances. Examining both the geographic distribution of migration and research on immigrant experiences provides a broader understanding of migration patterns in the United States.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 ## References:
 - [Batalova, J. (2026, March 12). *Frequently requested statistics on immigrants and immigration in the United States*. Migration Policy Institute.](https://www.migrationpolicy.org/journal/spotlight/frequently-requested-statistics-immigrants-and-immigration-united-states)
@@ -70,54 +40,101 @@ library(usmap)
 > This loads all of the necessary libraries so that we can work.
 
 foreign_data <- read.csv('~/shared/State_to_State_Migration_With_Foreign_Countries.csv')
-> This creates a new dataset from a shared file.
+> This creates a new dataset from a JupyterLab file.
 
 foreign_data <- foreign_data %>% filter(from_state == 'Foreign Country')
 > This filters the migration data to only include foreign migration records.
 
 foreign_data <- foreign_data %>% filter(year == 2024)
-> This filters the dataset to only include the year 2024.
+> This filters the dataset to only include information from the year 2024.
 
 foreign_data <- foreign_data %>% rename(state=to_state)
-> Renames column state ---> to_state.
+> Renames column "state" ---> "to_state".
 
 title_text <- paste("Migration to United States from Foreign Countries 2024")\
 subtitle_text <- paste("Based on US Census ACS Survey")
-> This creates title and subtitle text.
+> This creates title and subtitle text for the visualization.
 
 fig1 <- plot_usmap(data = foreign_data, values = "estimate", color = "white") + scale_fill_continuous(low = "darkblue", high = "yellow", name = "Number of People", label = scales::comma) + theme(legend.position = "right", panel.background = element_blank()) + labs(title = title_text, subtitle = subtitle_text) + theme(panel.background = element_rect(fill = 'lightgrey', color = NA), plot.title = element_text(size = 20, face = "bold"), plot.subtitle = element_text(size = 14), legend.title = element_text(size = 11), legend.text = element_text(size = 10))
-> This defines what type of visualization is being created;\
-> Changes the colors of several elements of the visualization,\
-> Changes the boldness and size of the font of the title and subtitle.
+> This defines what type of visualization is being created:\
+> Creates the map,\
+> Customizes the color scale,\
+> Customizes the legend and the background,\
+> Adds the title and subtitle,\
+> And customizes the appearance.
 
 fig1
-> Displays the information that we defined in the previous lines of code as a visualization.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+> Displays the completed map created by the previous code.
 
 ___
 # **Visualization 2: Animated Map of Foreign Immigration**
 ![Visualization 2](/foreign_animated_map.png)
 [Click here to view the interactive animated map](foreign_animated_map.html)
+
+# Research:
+![slide3](/slide3.png)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
