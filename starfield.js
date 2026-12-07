@@ -1,6 +1,6 @@
 /*
  * starfield.js
- * Brighter, faster, delicate twinkling stars.
+ * Brighter, delicate, faster twinkling stars.
  * Stars remain stationary with no connecting lines or drifting.
  */
 
@@ -25,9 +25,9 @@
     );
 
     const starColors = [
-        "255, 255, 255",  // bright white
-        "255, 244, 220",  // warm champagne
-        "255, 225, 175"   // soft gold
+        "255, 255, 255",
+        "255, 244, 220",
+        "255, 225, 175"
     ];
 
     function resizeCanvas() {
@@ -59,11 +59,13 @@
                     Math.floor(Math.random() * starColors.length)
                 ],
 
-                baseOpacity: Math.random() * 0.35 + 0.35,
+                // Brighter baseline visibility.
+                baseOpacity: Math.random() * 0.25 + 0.50,
 
-                twinkleAmount: Math.random() * 0.40 + 0.25,
+                // More noticeable brightness changes.
+                twinkleAmount: Math.random() * 0.35 + 0.25,
 
-                // Approximately 50% faster than the previous version.
+                // Retains the faster twinkling speed.
                 twinkleSpeed: Math.random() * 0.0018 + 0.0009,
 
                 phase: Math.random() * Math.PI * 2
@@ -82,9 +84,9 @@
             opacity += twinkle * star.twinkleAmount;
         }
 
-        opacity = Math.min(opacity, 0.98);
+        opacity = Math.min(opacity, 1);
 
-        // Larger, brighter soft halo.
+        // Soft, brighter outer glow.
         context.beginPath();
 
         context.arc(
@@ -95,10 +97,10 @@
             Math.PI * 2
         );
 
-        context.fillStyle = `rgba(${star.color}, ${opacity * 0.16})`;
+        context.fillStyle = `rgba(${star.color}, ${opacity * 0.23})`;
         context.fill();
 
-        // Bright central star point.
+        // Crisp, luminous center.
         context.beginPath();
 
         context.arc(
