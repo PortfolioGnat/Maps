@@ -56,12 +56,14 @@ subtitle_text <- paste("Based on US Census ACS Survey")
 > This creates title and subtitle text for the visualization.
 
 fig1 <- plot_usmap(data = foreign_data, values = "estimate", color = "white") + scale_fill_continuous(low = "darkblue", high = "yellow", name = "Number of People", label = scales::comma) + theme(legend.position = "right", panel.background = element_blank()) + labs(title = title_text, subtitle = subtitle_text) + theme(panel.background = element_rect(fill = 'lightgrey', color = NA), plot.title = element_text(size = 20, face = "bold"), plot.subtitle = element_text(size = 14), legend.title = element_text(size = 11), legend.text = element_text(size = 10))
-> **This defines what type of visualization is being created:**\
+<details>
+> <summary> **This defines what type of visualization is being created:** </summary>
 > Creates the map,\
 > Customizes the color scale,\
 > Customizes the legend and the background,\
 > Adds the title and subtitle,\
 > And customizes the appearance.
+</details>
 
 fig1
 > Displays the completed map created by the previous code.
