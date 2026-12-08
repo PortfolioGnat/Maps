@@ -1,5 +1,5 @@
 // ========================================
-// SCROLL-REVEAL ANIMATION
+// SCROLL REVEAL ANIMATION
 // Maps Portfolio
 // ========================================
 
@@ -13,12 +13,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (!main) return;
 
-    // Find all content cards
     function getSections() {
         return main.querySelectorAll("section");
     }
 
-    // Display everything immediately if reduced motion is preferred
+    // Respect reduced-motion accessibility preferences
     if (prefersReducedMotion) {
         getSections().forEach(section => {
             section.classList.add("is-visible");
@@ -26,21 +25,20 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
     }
 
-    // Enable the reveal animation styling
     document.documentElement.classList.add("reveal-ready");
 
-    // Watch sections as they enter the screen
+    // Observe cards entering and leaving the screen
     const revealObserver = new IntersectionObserver(
-        (entries, observer) => {
+        (entries) => {
 
             entries.forEach(entry => {
 
                 if (entry.isIntersecting) {
-
+                    // Fade in when entering the screen
                     entry.target.classList.add("is-visible");
-
-                    // Stop watching after the card appears
-                    observer.unobserve(entry.target);
+                } else {
+                    // Fade out when leaving the screen
+                    entry.target.classList.remove("is-visible");
                 }
 
             });
@@ -52,11 +50,12 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     );
 
-    // Observe all existing cards
+    // Observe all content sections
     function observeSections() {
         getSections().forEach(section => {
 
-            if (!section.classList.contains("is-visible")) {
+            if (!section.dataset.revealObserved) {
+                section.dataset.revealObserved = "true";
                 revealObserver.observe(section);
             }
 
@@ -65,7 +64,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     observeSections();
 
-    // Also detect cards added dynamically
+    // Detect dynamically added sections
     const contentObserver = new MutationObserver(() => {
         observeSections();
     });
