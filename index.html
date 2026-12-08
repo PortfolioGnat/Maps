@@ -754,14 +754,7 @@ fig4
 
 
 
-# Directory:
-
-### [Go Back Home](https://portfoliognat.github.io/Home/)
-___
-# Dataset Projects:
-
-[MPG (Miles Per Gallon) Dataset](https://portfoliognat.github.io/MPG/)\\
-[Gini Coefficient Dataset](https://portfoliognat.github.io/Gini/)`];
+`];
 
     function renderMarkdown(markdown) {
       return marked.parse(markdown, { gfm: true, breaks: false });
@@ -827,6 +820,19 @@ ___
       visualizationMarkdown.forEach((markdown, index) => {
         main.appendChild(renderVisualization(markdown, index));
       });
+
+      const directoryCard = document.createElement('section');
+      directoryCard.className = 'visualization-card directory-card';
+      directoryCard.id = 'directory';
+      directoryCard.innerHTML = renderMarkdown(`# Directory:
+
+### [Go Back Home](https://portfoliognat.github.io/Home/)
+___
+# Dataset Projects:
+
+[MPG (Miles Per Gallon) Dataset](https://portfoliognat.github.io/MPG/)\\
+[Gini Coefficient Dataset](https://portfoliognat.github.io/Gini/)`);
+      main.appendChild(directoryCard);
     }
 
     if (window.marked) {
