@@ -25,6 +25,11 @@
     .code-body code, .code-body pre { font-family: Consolas, Monaco, monospace; }
     .readme-content blockquote { border-left: 3px solid #CC79A7; margin-left: 0; padding-left: 14px; color: #C9D8E6; }
     .side-group-title { margin-top: 22px; color: #CC79A7; font-weight: 700; }
+    .sidebar .visual-nav-group { margin-top: 16px; }
+    .sidebar .visual-nav-title { color: #56B4E9; font-weight: 700; }
+    .sidebar a.visual-nav-sub { padding-left: 25px; font-size: .92em; color: #C5D5E3; }
+    .sidebar a.visual-nav-sub:hover { color: #FFD98A; }
+    .sidebar .site-nav-links { margin-top: 8px; padding-top: 12px; border-top: 1px solid rgba(86,180,233,.25); }
     .sidebar-back-link { margin-top: 22px; border-top: 1px solid rgba(86,180,233,.25); padding-top: 14px !important; }
     .loading-message { color: #C5D5E3; text-align: center; }
     @media (max-width: 768px) { .visualization-card h1 { font-size: 1.3rem; } }
@@ -40,22 +45,42 @@
   <nav class="sidebar" id="sidebar-navigation">
     <h2>Maps Portfolio</h2>
     <a href="#home">Overview</a>
+
     <div class="side-group-title">Migration Visualizations</div>
-    <a href="#visualization-1">01 · Foreign Immigration 2024</a>
-    <a href="#visualization-2">02 · Foreign Immigration 2010–2024</a>
-    <a href="#visualization-3">03 · Domestic Migration 2021–2023</a>
-    <a href="#visualization-4">04 · Foreign Migration 2021–2023</a>
-    <div class="side-group-title">Research & References</div>
-    <a href="#references-1">International Migration</a>
-    <a href="#references-2">Foreign Migration Trends</a>
-    <a href="#references-3">Domestic Migration</a>
-    <a href="#references-4">Pandemic Foreign Migration</a>
-    <div class="side-group-title">Code</div>
-    <a href="#code-1">Visualization 1 Code</a>
-    <a href="#code-2">Visualization 2 Code</a>
-    <a href="#code-3">Visualization 3 Code</a>
-    <a href="#code-4">Visualization 4 Code</a>
-    <a class="sidebar-back-link" href="https://portfoliognat.github.io/Home/">← Back to Home</a>
+
+    <div class="visual-nav-group">
+      <a class="visual-nav-title" href="#visualization-1">01 · Static Map of Foreign Immigration 2024</a>
+      <a class="visual-nav-sub" href="#research-1">Research</a>
+      <a class="visual-nav-sub" href="#references-1">References</a>
+      <a class="visual-nav-sub" href="#code-1">RStudio Code</a>
+    </div>
+
+    <div class="visual-nav-group">
+      <a class="visual-nav-title" href="#visualization-2">02 · Animated Map of Foreign Immigration 2010–2024</a>
+      <a class="visual-nav-sub" href="#research-2">Research</a>
+      <a class="visual-nav-sub" href="#references-2">References</a>
+      <a class="visual-nav-sub" href="#code-2">RStudio Code</a>
+    </div>
+
+    <div class="visual-nav-group">
+      <a class="visual-nav-title" href="#visualization-3">03 · Animated Map of Domestic Migration During the Pandemic 2021–2023</a>
+      <a class="visual-nav-sub" href="#research-3">Research</a>
+      <a class="visual-nav-sub" href="#references-3">References</a>
+      <a class="visual-nav-sub" href="#code-3">RStudio Code</a>
+    </div>
+
+    <div class="visual-nav-group">
+      <a class="visual-nav-title" href="#visualization-4">04 · Animated Map of Foreign Migration During the Pandemic 2021–2023</a>
+      <a class="visual-nav-sub" href="#research-4">Research</a>
+      <a class="visual-nav-sub" href="#references-4">References</a>
+      <a class="visual-nav-sub" href="#code-4">RStudio Code</a>
+    </div>
+
+    <div class="site-nav-links">
+      <a class="sidebar-back-link" href="https://portfoliognat.github.io/Home/">← Back to Home</a>
+      <a href="https://portfoliognat.github.io/Gini/">Gini Coefficient Dataset</a>
+      <a href="https://portfoliognat.github.io/MPG/">MPG (Miles Per Gallon) Dataset</a>
+    </div>
   </nav>
 
   <div class="page-content">
@@ -146,7 +171,7 @@ fig1
 
 
 ___`,
-                                   `# **Visualization 2: Animated Map of Foreign Immigration 2010-2024**
+`# **Visualization 2: Animated Map of Foreign Immigration 2010-2024**
 ![Visualization 2](/foreign_animated_map.png)
 [Click here to view the interactive animated map](foreign_animated_map.html)
 
@@ -249,6 +274,7 @@ fig2 <- plot_ly(
 
 fig2
 > Displays the completed map created by the previous code.
+
 
 
 
@@ -382,7 +408,7 @@ route_lines <- bind_rows(
     dx <- route$lon_to - route$lon_from
     dy <- route$lat_to - route$lat_from
     curve_offset <- 0.12
-
+    
     data.frame(
       year = route$year,
       route_id = route$route_id,
@@ -474,7 +500,7 @@ for (i in seq_along(fig3$x$data)) {
   route_width <- top_routes %>%
     filter(route_id == !!route_id) %>%
     pull(line_width)
-
+  
   if (length(route_width) > 0) {
     fig3$x$data[[i]]$line$width <- route_width[1]
   }
@@ -493,7 +519,7 @@ fig3
 
 
 ___`,
-                                   `# **Visualization 4: Animated Map of Foreign Migration During the Pandemic 2021-2023**
+`# **Visualization 4: Animated Map of Foreign Migration During the Pandemic 2021-2023**
 ![Visualization 2](/pandemic_foreign_animated.png)
 [Click here to view the interactive animated map](pandemic_domestic_animated.html)
 - The map highlights destination states; California, Texas, and Florida have especially large circles.
@@ -708,7 +734,10 @@ ___
       card.id = 'visualization-' + (index + 1);
       card.innerHTML = renderMarkdown(mainMarkdown);
 
-      const referencesHeading = Array.from(card.querySelectorAll('h2')).find(h => h.textContent.trim().toLowerCase() === 'references:');
+      const researchHeading = Array.from(card.querySelectorAll('h1, h2, h3')).find(h => h.textContent.trim().toLowerCase() === 'research:');
+      if (researchHeading) researchHeading.id = 'research-' + (index + 1);
+
+      const referencesHeading = Array.from(card.querySelectorAll('h1, h2, h3')).find(h => h.textContent.trim().toLowerCase() === 'references:');
       if (referencesHeading) referencesHeading.id = 'references-' + (index + 1);
 
       if (codeMarkdown) {
