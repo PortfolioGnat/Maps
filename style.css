@@ -449,6 +449,33 @@ section li {
 }
 
 /* ========================================
+   BRIGHT SOFT-WHITE REFERENCE LINK GLOW
+======================================== */
+
+.visualization-card h2[id^="references-"] + ul a {
+    color: #FFFDF7;
+
+    text-shadow:
+        0 0 5px rgba(255, 255, 255, 0.65),
+        0 0 11px rgba(255, 248, 233, 0.50),
+        0 0 20px rgba(255, 248, 233, 0.35);
+
+    transition:
+        color 0.3s ease,
+        text-shadow 0.3s ease;
+}
+
+.visualization-card h2[id^="references-"] + ul a:hover {
+    color: #FFFFFF;
+
+    text-shadow:
+        0 0 7px rgba(255, 255, 255, 0.95),
+        0 0 15px rgba(255, 248, 233, 0.75),
+        0 0 25px rgba(255, 248, 233, 0.55),
+        0 0 35px rgba(255, 255, 255, 0.30);
+}
+
+/* ========================================
    FOOTER
 ======================================== */
 
@@ -548,28 +575,4 @@ footer {
         animation: none;
         opacity: 1;
     }
-}
-
-/* ========================================
-   SOFT WHITE GLOW FOR MAP REFERENCES
-======================================== */
-
-.visualization-card h2[id^="references-"] + ul a {
-    color: #FFF8E9;
-
-    text-shadow:
-        0 0 4px rgba(255, 248, 233, 0.35),
-        0 0 9px rgba(255, 248, 233, 0.20);
-
-    transition:
-        color 0.3s ease,
-        text-shadow 0.3s ease;
-}
-
-.visualization-card h2[id^="references-"] + ul a:hover {
-    color: #FFFFFF;
-
-    text-shadow:
-        0 0 6px rgba(255, 255, 255, 0.65),
-        0 0 14px rgba(255, 248, 233, 0.40);
 }
