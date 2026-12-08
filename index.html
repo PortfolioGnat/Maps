@@ -14,6 +14,64 @@
     .visualization-card { scroll-margin-top: 28px; }
     .visualization-card h1 { color: #56B4E9; font-size: 1.55rem; line-height: 1.35; }
     .visualization-card h2 { color: #CC79A7; }
+
+    /* Gold-to-soft-white title treatment with small star accents. */
+    .portfolio-intro h1,
+    .portfolio-intro h2,
+    .visualization-card > h1,
+    .visualization-card > h2,
+    .visualization-card > h3,
+    .code-details > summary {
+      color: #F8EEDB;
+      background: linear-gradient(100deg, #D6A94F 0%, #F0D99D 48%, #FFFDF5 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 14px rgba(226, 190, 112, 0.10);
+    }
+
+    .portfolio-intro h1::before,
+    .portfolio-intro h2::before,
+    .visualization-card > h1::before,
+    .visualization-card > h2::before,
+    .visualization-card > h3::before,
+    .code-details > summary::before {
+      content: "✦";
+      display: inline-block;
+      margin-right: 0.55em;
+      color: #E8C36F;
+      -webkit-text-fill-color: #E8C36F;
+      text-shadow: 0 0 9px rgba(232, 195, 111, 0.55);
+      font-size: 0.82em;
+      vertical-align: 0.08em;
+    }
+
+    .portfolio-intro h1::after,
+    .portfolio-intro h2::after,
+    .visualization-card > h1::after,
+    .visualization-card > h2::after,
+    .visualization-card > h3::after,
+    .code-details > summary::after {
+      content: "✧";
+      display: inline-block;
+      margin-left: 0.55em;
+      color: #FFF8E9;
+      -webkit-text-fill-color: #FFF8E9;
+      text-shadow: 0 0 9px rgba(255, 248, 233, 0.42);
+      font-size: 0.88em;
+      vertical-align: 0.04em;
+    }
+
+    .visualization-card > h1 {
+      font-size: 1.55rem;
+      line-height: 1.35;
+    }
+    .visualization-card > h2 { color: #F0D99D; }
+    .code-details > summary { display: list-item; }
+    .code-details > summary:hover {
+      filter: brightness(1.12);
+      text-shadow: 0 0 16px rgba(232, 195, 111, 0.30);
+    }
     .visualization-card img { display: block; max-width: 100%; height: auto; margin: 18px auto; border-radius: 10px; border: 1px solid rgba(140,207,255,.24); }
     .visualization-card a { overflow-wrap: anywhere; }
     .research-block { margin-top: 22px; }
