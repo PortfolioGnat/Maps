@@ -1,33 +1,50 @@
 // ========================================
 // SCROLL-REVEAL ANIMATION
+// Maps Portfolio
 // ========================================
 
-const sections = document.querySelectorAll("main section");
+document.addEventListener("DOMContentLoaded", () => {
 
-const prefersReducedMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-).matches;
+    const prefersReducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
 
-// If reduced motion is enabled, show everything immediately
-if (prefersReducedMotion) {
-    sections.forEach(section => {
-        section.classList.add("is-visible");
-    });
-} else if ("IntersectionObserver" in window) {
+    const main = document.querySelector("main");
 
-    // Enable the reveal styling
+    if (!main) return;
+
+    // Find all content cards
+    function getSections() {
+        return main.querySelectorAll("section");
+    }
+
+    // Display everything immediately if reduced motion is preferred
+    if (prefersReducedMotion) {
+        getSections().forEach(section => {
+            section.classList.add("is-visible");
+        });
+        return;
+    }
+
+    // Enable the reveal animation styling
     document.documentElement.classList.add("reveal-ready");
 
-    const observer = new IntersectionObserver(
+    // Watch sections as they enter the screen
+    const revealObserver = new IntersectionObserver(
         (entries, observer) => {
+
             entries.forEach(entry => {
+
                 if (entry.isIntersecting) {
+
                     entry.target.classList.add("is-visible");
 
-                    // Stop observing after the section appears
+                    // Stop watching after the card appears
                     observer.unobserve(entry.target);
                 }
+
             });
+
         },
         {
             threshold: 0.12,
@@ -35,14 +52,27 @@ if (prefersReducedMotion) {
         }
     );
 
-    // Observe each content section
-    sections.forEach(section => {
-        observer.observe(section);
+    // Observe all existing cards
+    function observeSections() {
+        getSections().forEach(section => {
+
+            if (!section.classList.contains("is-visible")) {
+                revealObserver.observe(section);
+            }
+
+        });
+    }
+
+    observeSections();
+
+    // Also detect cards added dynamically
+    const contentObserver = new MutationObserver(() => {
+        observeSections();
     });
 
-} else {
-    // Fallback for browsers without IntersectionObserver
-    sections.forEach(section => {
-        section.classList.add("is-visible");
+    contentObserver.observe(main, {
+        childList: true,
+        subtree: true
     });
-}
+
+});
